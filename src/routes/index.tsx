@@ -39,22 +39,10 @@ function Index() {
           </a>
           <div className="hidden md:flex items-center gap-1 font-body text-sm">
             <a
-              href="#familias"
+              href="/"
               className="px-3 py-2 rounded-md text-ink-soft hover:text-ink hover:bg-brick-soft transition-colors"
             >
-              Familias
-            </a>
-            <a
-              href="#estudiantes"
-              className="px-3 py-2 rounded-md text-ink-soft hover:text-ink hover:bg-brick-soft transition-colors"
-            >
-              Estudiantes
-            </a>
-            <a
-              href="#docentes"
-              className="px-3 py-2 rounded-md text-ink-soft hover:text-ink hover:bg-brick-soft transition-colors"
-            >
-              Docentes
+              Inicio
             </a>
             <a
               href="#areas"
@@ -68,7 +56,14 @@ function Index() {
             >
               Noticias
             </a>
+            <a
+              href="#admisiones"
+              className="px-3 py-2 rounded-md text-ink-soft hover:text-ink hover:bg-brick-soft transition-colors"
+            >
+              Admisiones
+            </a>
           </div>
+
           <a
             href="#admisiones"
             className="inline-flex items-center gap-2 bg-ink text-paper font-body font-semibold text-sm px-4 py-2.5 rounded-md hover:bg-brick transition-colors"
