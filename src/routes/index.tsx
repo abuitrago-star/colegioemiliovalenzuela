@@ -191,13 +191,6 @@ function Index() {
           </div>
         </section>
 
-        <section id="docentes" className="sr-only">
-          <h2>Docentes</h2>
-          <p>
-            Espacio reservado para la sección de docentes: recursos pedagógicos,
-            convocatorias y comunidad académica.
-          </p>
-        </section>
 
         <section id="noticias" className="mt-16">
           <div className="flex items-end justify-between mb-6">
