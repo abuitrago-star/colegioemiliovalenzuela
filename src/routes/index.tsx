@@ -139,12 +139,13 @@ function Index() {
           </div>
         </section>
 
-        <section id="familias" className="mt-16">
+        <section id="areas" className="mt-16">
           <div className="flex items-end justify-between mb-6">
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.25em] text-brick">
                 (a) Formación
               </p>
+
               <h2 className="font-display text-4xl tracking-tight mt-2">
                 Áreas académicas
               </h2>
