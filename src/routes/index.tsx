@@ -14,6 +14,7 @@ import facebookIcon from "../assets/social/facebook.png.asset.json";
 import linkedinIcon from "../assets/social/linkedin.png.asset.json";
 import tiktokIcon from "../assets/social/tiktok.png.asset.json";
 import phidiasIcon from "../assets/social/phidias.png.asset.json";
+import pseLogo from "../assets/logo-pse-blanco.png.asset.json";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -467,81 +468,111 @@ function Index() {
         </section>
       </main>
 
-      <footer className="mt-16 border-t border-line">
-        <div className="max-w-6xl mx-auto px-5 py-12 grid md:grid-cols-4 gap-8 text-sm">
-          <div className="md:col-span-1">
-            <span className="font-display text-xl">MONTE ALBA</span>
-            <p className="font-body text-ink-soft mt-3 max-w-[24ch] text-pretty">
-              Colegio de educación integral, de la inicial a la secundaria.
-            </p>
-          </div>
-          <div>
-            <p className="font-mono text-[11px] uppercase tracking-widest text-ink-soft mb-3">
-              Contacto
-            </p>
-            <ul className="space-y-2 font-body text-ink">
-              <li>Av. Los Alamos 1240</li>
-              <li>Los Robles, CDMX</li>
-              <li>admisiones@montealba.edu</li>
-              <li>+52 55 1042 8890</li>
-            </ul>
-          </div>
-          <div>
-            <p className="font-mono text-[11px] uppercase tracking-widest text-ink-soft mb-3">
-              Enlaces
-            </p>
-            <ul className="space-y-2 font-body text-ink">
-              <li>
-                <a href="#areas" className="hover:text-brick transition-colors">
-                  Áreas académicas
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#admisiones"
-                  className="hover:text-brick transition-colors"
-                >
-                  Admisiones
-                </a>
-              </li>
-              <li>
-                <a href="#noticias" className="hover:text-brick transition-colors">
-                  Noticias
-                </a>
-              </li>
-              <li>
-                <a href="#" className="hover:text-brick transition-colors">
-                  Vida estudiantil
-                </a>
-              </li>
-            </ul>
-          </div>
-          <div>
-            <p className="font-mono text-[11px] uppercase tracking-widest text-ink-soft mb-3">
-              Institucional
-            </p>
-            <ul className="space-y-2 font-body text-ink">
-              <li>
-                <a href="#" className="hover:text-brick transition-colors">
-                  Misión y valores
-                </a>
-              </li>
-              <li>
-                <a href="#" className="hover:text-brick transition-colors">
-                  Reglamento
-                </a>
-              </li>
-              <li>
-                <a href="#" className="hover:text-brick transition-colors">
-                  Portal de familias
-                </a>
-              </li>
-            </ul>
+      <footer className="mt-16 bg-brick text-paper">
+        <div className="max-w-6xl mx-auto px-5 py-12">
+          <div className="grid gap-10 md:grid-cols-3 text-sm">
+            <div className="text-center md:text-left">
+              <p className="font-display text-lg uppercase tracking-wide mb-4">
+                Admisiones
+              </p>
+              <ul className="space-y-2 font-body">
+                <li>
+                  <span className="block text-xs uppercase tracking-widest text-paper/70">
+                    Teléfono
+                  </span>
+                  <a href="tel:+573124804441" className="font-semibold hover:underline">
+                    312 480 44 41
+                  </a>
+                </li>
+                <li>
+                  <span className="block text-xs uppercase tracking-widest text-paper/70">
+                    Correo
+                  </span>
+                  <a
+                    href="mailto:admisiones@emiliovalenzuela.edu.co"
+                    className="font-semibold hover:underline break-all"
+                  >
+                    admisiones@emiliovalenzuela.edu.co
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div className="text-center md:text-left">
+              <p className="font-display text-lg uppercase tracking-wide mb-4">
+                Contacto
+              </p>
+              <ul className="space-y-2 font-body">
+                <li>
+                  <a href="tel:+576017042298" className="font-semibold hover:underline">
+                    (601) 7042298
+                  </a>
+                </li>
+                <li>
+                  <span className="text-paper/80">Tesorería (solo WhatsApp)</span>{" "}
+                  <a href="https://wa.me/573208399660" target="_blank" rel="noopener noreferrer" className="font-semibold hover:underline">
+                    320 839 9660
+                  </a>
+                </li>
+                <li>
+                  <span className="block text-xs uppercase tracking-widest text-paper/70">
+                    Dirección
+                  </span>
+                  Carrera 68 Nº 180 - 45
+                </li>
+                <li>
+                  <span className="block text-xs uppercase tracking-widest text-paper/70">
+                    Correo
+                  </span>
+                  <a
+                    href="mailto:contactenos@emiliovalenzuela.edu.co"
+                    className="font-semibold hover:underline break-all"
+                  >
+                    contactenos@emiliovalenzuela.edu.co
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div className="flex flex-col items-center md:items-end gap-6">
+              <div className="text-center md:text-right">
+                <p className="font-display text-lg uppercase tracking-wide mb-4">
+                  Síguenos
+                </p>
+                <div className="flex items-center justify-center md:justify-end gap-3">
+                  {socialLinks.map((s) => (
+                    <a
+                      key={s.label}
+                      href={s.href}
+                      {...(s.target ? { target: s.target, rel: "noopener noreferrer" } : {})}
+                      aria-label={s.label}
+                      className="grid size-10 place-items-center rounded-full ring-1 ring-paper/40 transition-colors hover:bg-paper/10"
+                    >
+                      <img
+                        src={s.icon}
+                        alt={s.label}
+                        className="size-5 object-contain brightness-0 invert"
+                      />
+                    </a>
+                  ))}
+                </div>
+              </div>
+              <div className="text-center md:text-right">
+                <p className="text-xs uppercase tracking-widest text-paper/70 mb-3">
+                  Medios de pago
+                </p>
+                <img
+                  src={pseLogo.url}
+                  alt="PSE - Pagos Seguros en Línea"
+                  className="h-10 w-auto mx-auto md:ml-auto md:mr-0"
+                />
+              </div>
+            </div>
           </div>
         </div>
-        <div className="border-t border-line">
-          <p className="max-w-6xl mx-auto px-5 py-4 font-mono text-[11px] uppercase tracking-widest text-ink-soft">
-            © 2024 Colegio Monte Alba · Hecho con calma
+        <div className="border-t border-paper/25">
+          <p className="max-w-6xl mx-auto px-5 py-4 text-center font-body text-xs uppercase tracking-widest text-paper/80">
+            © 2026 Fundación Colegio Emilio Valenzuela · Todos los derechos reservados
           </p>
         </div>
       </footer>
