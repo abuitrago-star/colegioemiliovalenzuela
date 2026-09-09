@@ -57,10 +57,10 @@
   --color-line: var(--line);
   --color-glass: var(--glass);
 
-  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-body-name), ui-sans-serif, system-ui, sans-serif;
   --font-body: var(--font-body-name), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-display-name), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-mono-name), ui-monospace, monospace;
+  --font-mono: var(--font-mono-name), ui-sans-serif, system-ui, sans-serif;
 
 
   --ease-out-expo: cubic-bezier(0.32, 0.72, 0, 1);
@@ -74,9 +74,9 @@
 :root {
   --radius: 0.625rem;
 
-  --font-body: "Inter", sans-serif;
-  --font-display-name: "Anton", sans-serif;
-  --font-mono-name: "JetBrains Mono", monospace;
+  --font-body-name: "Poppins", sans-serif;
+  --font-display-name: "Poppins", sans-serif;
+  --font-mono-name: "Poppins", sans-serif;
 
   --background: oklch(98.5% 0.008 90);
   --foreground: oklch(28% 0.02 245);
