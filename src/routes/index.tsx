@@ -231,7 +231,7 @@ function Index() {
           aria-label="Estadísticas"
         >
           <div className="animate-rise-delay-1 bg-paper ring-1 ring-line rounded-xl p-5">
-            <p className="font-display text-4xl text-brick">2.400</p>
+            <p className="font-display text-4xl text-brick">900</p>
             <p className="font-mono text-[11px] uppercase tracking-widest text-ink-soft mt-1">
               Estudiantes
             </p>
@@ -243,7 +243,7 @@ function Index() {
             </p>
           </div>
           <div className="animate-rise-delay-1 [animation-delay:160ms] bg-paper ring-1 ring-line rounded-xl p-5">
-            <p className="font-display text-4xl text-brick">38</p>
+            <p className="font-display text-4xl text-brick">61</p>
             <p className="font-mono text-[11px] uppercase tracking-widest text-ink-soft mt-1">
               Años
             </p>
