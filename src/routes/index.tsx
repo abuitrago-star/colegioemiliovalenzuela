@@ -49,11 +49,11 @@ const menuItems = [
 ];
 
 const socialLinks = [
-  { label: "Facebook", href: "#", icon: facebookIcon.url },
-  { label: "Instagram", href: "https://www.instagram.com/fcev_oficial?igshid=YmMyMTA2M2Y%3D", icon: instagramIcon.url },
-  { label: "TikTok", href: "#", icon: tiktokIcon.url },
-  { label: "YouTube", href: "#", icon: youtubeIcon.url },
-  { label: "LinkedIn", href: "#", icon: linkedinIcon.url },
+  { label: "Facebook", href: "#", icon: facebookIcon.url, target: "_blank" },
+  { label: "Instagram", href: "https://www.instagram.com/fcev_oficial?igshid=YmMyMTA2M2Y%3D", icon: instagramIcon.url, target: "_blank" },
+  { label: "TikTok", href: "#", icon: tiktokIcon.url, target: "_blank" },
+  { label: "YouTube", href: "#", icon: youtubeIcon.url, target: "_blank" },
+  { label: "LinkedIn", href: "#", icon: linkedinIcon.url, target: "_blank" },
   { label: "Phidias", href: "#plataformas", icon: phidiasIcon.url },
 ];
 
@@ -164,6 +164,8 @@ function Index() {
               <a
                 key={social.label}
                 href={social.href}
+                target={social.target}
+                rel={social.target === "_blank" ? "noopener noreferrer" : undefined}
                 aria-label={social.label}
                 title={social.label}
                 className="grid size-8 place-items-center rounded-md transition-colors hover:bg-brick-soft"
@@ -205,6 +207,8 @@ function Index() {
                   <a
                     key={social.label}
                     href={social.href}
+                    target={social.target}
+                    rel={social.target === "_blank" ? "noopener noreferrer" : undefined}
                     aria-label={social.label}
                     title={social.label}
                     className="grid size-9 place-items-center rounded-md hover:bg-brick-soft"
