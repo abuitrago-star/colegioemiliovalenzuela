@@ -207,6 +207,8 @@ function Index() {
                   <a
                     key={social.label}
                     href={social.href}
+                    target={social.target}
+                    rel={social.target === "_blank" ? "noopener noreferrer" : undefined}
                     aria-label={social.label}
                     title={social.label}
                     className="grid size-9 place-items-center rounded-md hover:bg-brick-soft"
