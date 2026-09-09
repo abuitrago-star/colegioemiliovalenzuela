@@ -1,66 +1,138 @@
 import { createFileRoute } from "@tanstack/react-router";
-import heroImage from "../assets/hero.jpg";
+import { useEffect, useState } from "react";
 import newsScienceImage from "../assets/news-science.jpg";
 import newsLibraryImage from "../assets/news-library.jpg";
 import newsSportsImage from "../assets/news-sports.jpg";
+import campus1 from "../assets/campus-1.jpg.asset.json";
+import campus2 from "../assets/campus-2.jpg.asset.json";
+import logoEmilio from "../assets/logo-emilio.png.asset.json";
 
 export const Route = createFileRoute("/")({
   component: Index,
   head: () => ({
     meta: [
-      { title: "Colegio Monte Alba — Educación integral desde 1968" },
-      { name: "description", content: "Bienvenidos al Colegio Monte Alba. Educación inicial, primaria y secundaria con enfoque integral en un ambiente acogedor." },
-      { property: "og:title", content: "Colegio Monte Alba — Educación integral desde 1968" },
-      { property: "og:description", content: "Bienvenidos al Colegio Monte Alba. Educación inicial, primaria y secundaria con enfoque integral en un ambiente acogedor." },
+      { title: "Colegio Emilio Valenzuela — Un ambiente diferente" },
+      { name: "description", content: "Fundación Colegio Emilio Valenzuela: un ambiente diferente, una formación humana. Conoce nuestras áreas, admisiones y vida escolar." },
+      { property: "og:title", content: "Colegio Emilio Valenzuela — Un ambiente diferente" },
+      { property: "og:description", content: "Fundación Colegio Emilio Valenzuela: un ambiente diferente, una formación humana." },
     ],
   }),
 });
+
+const slides = [
+  {
+    src: campus1.url,
+    alt: "Coliseo de ladrillo del Colegio Emilio Valenzuela junto a la cancha de fútbol",
+  },
+  {
+    src: campus2.url,
+    alt: "Zona de juegos y jardines del preescolar del Colegio Emilio Valenzuela",
+  },
+];
+
+function HeroSlider() {
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    const id = setInterval(
+      () => setActive((i) => (i + 1) % slides.length),
+      6000,
+    );
+    return () => clearInterval(id);
+  }, []);
+
+  return (
+    <section
+      className="relative w-full h-[70vh] min-h-[460px] md:h-[85vh] overflow-hidden"
+      aria-label="Banner principal"
+    >
+      {slides.map((slide, i) => (
+        <img
+          key={slide.src}
+          src={slide.src}
+          alt={slide.alt}
+          className={`absolute inset-0 size-full object-cover transition-opacity duration-1000 ${
+            i === active ? "opacity-100 animate-slow-zoom" : "opacity-0"
+          }`}
+        />
+      ))}
+      <div className="absolute inset-0 bg-ink/60" />
+
+      <div className="relative z-10 h-full max-w-6xl mx-auto px-5 flex flex-col justify-center items-start">
+        <p
+          key={`w-${active}`}
+          className="animate-rise font-mono text-xs md:text-sm uppercase tracking-[0.3em] text-paper/80"
+        >
+          Bienvenidos al Emilio Valenzuela
+        </p>
+        <h1
+          key={`h-${active}`}
+          className="animate-rise-delay-1 mt-4 font-display text-5xl md:text-7xl lg:text-8xl leading-[0.95] tracking-tight text-paper text-balance max-w-[18ch]"
+        >
+          The best place to enjoy learning
+        </h1>
+        <div className="animate-rise-delay-2 mt-8 flex flex-wrap gap-3">
+          <a
+            href="#admisiones"
+            className="inline-flex items-center gap-2 bg-brick text-paper font-semibold px-5 py-3 rounded-md hover:bg-paper hover:text-ink transition-colors"
+          >
+            Inicia tu admisión
+          </a>
+          <a
+            href="#quienes-somos"
+            className="inline-flex items-center gap-2 bg-glass ring-1 ring-paper/30 text-paper font-semibold px-5 py-3 rounded-md hover:bg-paper/10 transition-colors"
+          >
+            Quiénes somos
+          </a>
+        </div>
+      </div>
+
+      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 flex gap-2">
+        {slides.map((slide, i) => (
+          <button
+            key={slide.src}
+            onClick={() => setActive(i)}
+            aria-label={`Ir a la imagen ${i + 1}`}
+            className={`h-1.5 rounded-full transition-all ${
+              i === active ? "w-8 bg-paper" : "w-3 bg-paper/50 hover:bg-paper/80"
+            }`}
+          />
+        ))}
+      </div>
+    </section>
+  );
+}
 
 function Index() {
   return (
     <>
       <header className="sticky top-0 z-50 bg-paper/80 border-b border-line backdrop-blur-sm">
         <nav
-          className="max-w-6xl mx-auto flex items-center justify-between px-5 py-3"
+          className="max-w-6xl mx-auto flex items-center justify-between gap-4 px-5 py-3"
           aria-label="Principal"
         >
-          <a href="/" className="flex items-center gap-2.5">
-            <span className="size-9 grid place-items-center bg-brick text-paper font-display text-lg rounded-md -rotate-3">
-              MA
-            </span>
-            <span className="leading-none">
-              <span className="block font-display text-lg tracking-wide">
-                MONTE ALBA
-              </span>
-              <span className="block font-mono text-[10px] uppercase tracking-[0.2em] text-ink-soft">
-                Colegio · 1968
-              </span>
-            </span>
+          <a href="/" aria-label="Inicio — Colegio Emilio Valenzuela">
+            <img
+              src={logoEmilio.url}
+              alt="Fundación Colegio Emilio Valenzuela"
+              className="h-11 w-auto"
+            />
           </a>
-          <div className="hidden md:flex items-center gap-1 font-body text-sm">
-            <a
-              href="/"
-              className="px-3 py-2 rounded-md text-ink-soft hover:text-ink hover:bg-brick-soft transition-colors"
-            >
-              Inicio
+          <div className="hidden lg:flex items-center gap-1 font-body text-sm">
+            <a href="#quienes-somos" className="px-3 py-2 rounded-md text-ink-soft hover:text-ink hover:bg-brick-soft transition-colors">
+              Quiénes somos
             </a>
-            <a
-              href="#areas"
-              className="px-3 py-2 rounded-md text-ink-soft hover:text-ink hover:bg-brick-soft transition-colors"
-            >
-              Áreas
+            <a href="#plataformas" className="px-3 py-2 rounded-md text-ink-soft hover:text-ink hover:bg-brick-soft transition-colors">
+              Plataformas
             </a>
-            <a
-              href="#noticias"
-              className="px-3 py-2 rounded-md text-ink-soft hover:text-ink hover:bg-brick-soft transition-colors"
-            >
-              Noticias
+            <a href="#areas" className="px-3 py-2 rounded-md text-ink-soft hover:text-ink hover:bg-brick-soft transition-colors">
+              Formación
             </a>
-            <a
-              href="#admisiones"
-              className="px-3 py-2 rounded-md text-ink-soft hover:text-ink hover:bg-brick-soft transition-colors"
-            >
+            <a href="#admisiones" className="px-3 py-2 rounded-md text-ink-soft hover:text-ink hover:bg-brick-soft transition-colors">
               Admisiones
+            </a>
+            <a href="#profesores" className="px-3 py-2 rounded-md text-ink-soft hover:text-ink hover:bg-brick-soft transition-colors">
+              Profesores
             </a>
           </div>
 
@@ -73,47 +145,9 @@ function Index() {
         </nav>
       </header>
 
-      <main className="max-w-6xl mx-auto px-5">
-        <section className="relative overflow-hidden rounded-2xl mt-5 bg-panel ring-1 ring-black/5 hero-glass">
-          <div className="relative z-10 grid md:grid-cols-[1.1fr_0.9fr] gap-8 p-7 md:p-12 items-center">
-            <div className="animate-rise">
-              <p className="font-mono text-xs uppercase tracking-[0.25em] text-brick mb-4">
-                Bienvenidos al atrio
-              </p>
-              <h1 className="font-display text-5xl md:text-7xl leading-[0.95] tracking-tight text-ink text-balance">
-                Un colegio que te recibe con las puertas abiertas
-              </h1>
-              <p className="mt-5 max-w-[42ch] font-body text-ink-soft text-pretty">
-                De la educación inicial a la secundaria, formamos personas
-                curiosas y serenas. Encuentra tu salón, tu comunidad y tu camino.
-              </p>
-              <div className="mt-7 flex flex-wrap gap-3">
-                <a
-                  href="#admisiones"
-                  className="inline-flex items-center gap-2 bg-brick text-paper font-semibold px-5 py-3 rounded-md hover:bg-ink transition-colors"
-                >
-                  Inicia tu admisión
-                </a>
-                <a
-                  href="#areas"
-                  className="inline-flex items-center gap-2 bg-glass ring-1 ring-line font-semibold px-5 py-3 rounded-md hover:bg-paper transition-colors"
-                >
-                  Explorar áreas
-                </a>
-              </div>
-            </div>
-            <div className="animate-rise [animation-delay:120ms]">
-              <img
-                src={heroImage}
-                alt="Patio interior del Colegio Monte Alba con estudiantes caminando hacia la entrada de madera bajo luz suave de la mañana"
-                width={1024}
-                height={1024}
-                className="w-full aspect-square object-cover rounded-xl"
-              />
-            </div>
-          </div>
-        </section>
+      <HeroSlider />
 
+      <main className="max-w-6xl mx-auto px-5">
         <section
           id="estudiantes"
           className="grid grid-cols-3 gap-3 mt-4"
@@ -136,6 +170,45 @@ function Index() {
             <p className="font-mono text-[11px] uppercase tracking-widest text-ink-soft mt-1">
               Años
             </p>
+          </div>
+        </section>
+
+        <section id="quienes-somos" className="mt-16 grid md:grid-cols-2 gap-8 items-start">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-[0.25em] text-brick">
+              (a) Quiénes somos
+            </p>
+            <h2 className="font-display text-4xl tracking-tight mt-2">
+              Un ambiente diferente, una formación humana
+            </h2>
+          </div>
+          <p className="font-body text-ink-soft text-pretty">
+            Somos la Fundación Colegio Emilio Valenzuela: una comunidad donde
+            cada estudiante encuentra un lugar seguro para crecer, preguntar y
+            descubrir su propio camino, del preescolar a la secundaria.
+          </p>
+        </section>
+
+        <section id="plataformas" className="mt-16">
+          <p className="font-mono text-xs uppercase tracking-[0.25em] text-brick">
+            (b) Plataformas
+          </p>
+          <h2 className="font-display text-4xl tracking-tight mt-2 mb-6">
+            Accesos para familias y estudiantes
+          </h2>
+          <div className="grid md:grid-cols-3 gap-4">
+            {["Portal académico", "Aula virtual", "Pagos en línea"].map((p) => (
+              <a
+                key={p}
+                href="#plataformas"
+                className="bg-paper ring-1 ring-line rounded-xl p-6 hover:ring-brick/40 transition-all hover:-translate-y-0.5 block"
+              >
+                <h3 className="font-body font-bold text-lg">{p}</h3>
+                <p className="font-body text-sm text-ink-soft mt-2">
+                  Ingresa con tu usuario institucional.
+                </p>
+              </a>
+            ))}
           </div>
         </section>
 
@@ -191,6 +264,27 @@ function Index() {
           </div>
         </section>
 
+
+        <section id="profesores" className="mt-16">
+          <p className="font-mono text-xs uppercase tracking-[0.25em] text-brick">
+            (c) Profesores
+          </p>
+          <h2 className="font-display text-4xl tracking-tight mt-2 mb-6">
+            Un equipo que acompaña
+          </h2>
+          <div className="grid md:grid-cols-3 gap-4">
+            {[
+              { n: "Dirección académica", d: "Coordina el plan de estudios y el seguimiento de cada curso." },
+              { n: "Docentes titulares", d: "Acompañan el día a día del aula y la formación humana." },
+              { n: "Orientación escolar", d: "Apoyo emocional y vocacional para estudiantes y familias." },
+            ].map((t) => (
+              <article key={t.n} className="bg-paper ring-1 ring-line rounded-xl p-6">
+                <h3 className="font-body font-bold text-lg">{t.n}</h3>
+                <p className="font-body text-sm text-ink-soft mt-2 text-pretty">{t.d}</p>
+              </article>
+            ))}
+          </div>
+        </section>
 
         <section id="noticias" className="mt-16">
           <div className="flex items-end justify-between mb-6">
