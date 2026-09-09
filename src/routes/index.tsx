@@ -1,11 +1,19 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import { Menu, MessageCircle, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import newsScienceImage from "../assets/news-science.jpg";
 import newsLibraryImage from "../assets/news-library.jpg";
 import newsSportsImage from "../assets/news-sports.jpg";
 import campus1 from "../assets/campus-1.jpg.asset.json";
 import campus2 from "../assets/campus-2.jpg.asset.json";
 import logoEmilio from "../assets/logo-emilio.png.asset.json";
+import instagramIcon from "../assets/social/instagram.png.asset.json";
+import youtubeIcon from "../assets/social/youtube.png.asset.json";
+import facebookIcon from "../assets/social/facebook.png.asset.json";
+import linkedinIcon from "../assets/social/linkedin.png.asset.json";
+import tiktokIcon from "../assets/social/tiktok.png.asset.json";
+import phidiasIcon from "../assets/social/phidias.png.asset.json";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -15,6 +23,8 @@ export const Route = createFileRoute("/")({
       { name: "description", content: "Fundación Colegio Emilio Valenzuela: un ambiente diferente, una formación humana. Conoce nuestras áreas, admisiones y vida escolar." },
       { property: "og:title", content: "Colegio Emilio Valenzuela — Un ambiente diferente" },
       { property: "og:description", content: "Fundación Colegio Emilio Valenzuela: un ambiente diferente, una formación humana." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
 });
@@ -28,6 +38,23 @@ const slides = [
     src: campus2.url,
     alt: "Zona de juegos y jardines del preescolar del Colegio Emilio Valenzuela",
   },
+];
+
+const menuItems = [
+  { label: "Quiénes somos", href: "#quienes-somos" },
+  { label: "Plataformas", href: "#plataformas" },
+  { label: "Formación", href: "#areas" },
+  { label: "Admisiones", href: "#admisiones" },
+  { label: "Profesores", href: "#profesores" },
+];
+
+const socialLinks = [
+  { label: "Facebook", href: "#", icon: facebookIcon.url },
+  { label: "Instagram", href: "#", icon: instagramIcon.url },
+  { label: "TikTok", href: "#", icon: tiktokIcon.url },
+  { label: "YouTube", href: "#", icon: youtubeIcon.url },
+  { label: "LinkedIn", href: "#", icon: linkedinIcon.url },
+  { label: "Phidias", href: "#plataformas", icon: phidiasIcon.url },
 ];
 
 function HeroSlider() {
@@ -76,7 +103,7 @@ function HeroSlider() {
             href="#admisiones"
             className="inline-flex items-center gap-2 bg-brick text-paper font-semibold px-5 py-3 rounded-md hover:bg-paper hover:text-ink transition-colors"
           >
-            Inicia tu admisión
+            Admisiones
           </a>
           <a
             href="#quienes-somos"
@@ -104,44 +131,90 @@ function HeroSlider() {
 }
 
 function Index() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
   return (
     <>
       <header className="sticky top-0 z-50 bg-paper/80 border-b border-line backdrop-blur-sm">
         <nav
-          className="max-w-6xl mx-auto flex items-center justify-between gap-4 px-5 py-3"
+          className="max-w-7xl mx-auto grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 py-3 lg:grid-cols-[auto_minmax(0,1fr)_auto]"
           aria-label="Principal"
         >
-          <a href="/" aria-label="Inicio — Colegio Emilio Valenzuela">
+          <a href="/" aria-label="Inicio — Colegio Emilio Valenzuela" className="min-w-0">
             <img
               src={logoEmilio.url}
               alt="Fundación Colegio Emilio Valenzuela"
-              className="h-11 w-auto"
+              className="h-14 w-auto max-w-full object-contain sm:h-16"
             />
           </a>
-          <div className="hidden lg:flex items-center gap-1 font-body text-sm">
-            <a href="#quienes-somos" className="px-3 py-2 rounded-md text-ink-soft hover:text-ink hover:bg-brick-soft transition-colors">
-              Quiénes somos
-            </a>
-            <a href="#plataformas" className="px-3 py-2 rounded-md text-ink-soft hover:text-ink hover:bg-brick-soft transition-colors">
-              Plataformas
-            </a>
-            <a href="#areas" className="px-3 py-2 rounded-md text-ink-soft hover:text-ink hover:bg-brick-soft transition-colors">
-              Formación
-            </a>
-            <a href="#admisiones" className="px-3 py-2 rounded-md text-ink-soft hover:text-ink hover:bg-brick-soft transition-colors">
-              Admisiones
-            </a>
-            <a href="#profesores" className="px-3 py-2 rounded-md text-ink-soft hover:text-ink hover:bg-brick-soft transition-colors">
-              Profesores
-            </a>
+          <div className="hidden min-w-0 items-center justify-center gap-0.5 lg:flex xl:gap-1">
+            {menuItems.map((item) => (
+              <a
+                key={item.label}
+                href={item.href}
+                className="rounded-md px-2 py-2 font-body text-xs font-medium text-ink-soft transition-all hover:bg-brick hover:text-paper hover:font-bold xl:px-3 xl:text-sm"
+              >
+                {item.label}
+              </a>
+            ))}
           </div>
 
-          <a
-            href="#admisiones"
-            className="inline-flex items-center gap-2 bg-ink text-paper font-body font-semibold text-sm px-4 py-2.5 rounded-md hover:bg-brick transition-colors"
+          <div className="hidden shrink-0 items-center gap-1 lg:flex" aria-label="Redes sociales">
+            {socialLinks.map((social) => (
+              <a
+                key={social.label}
+                href={social.href}
+                aria-label={social.label}
+                title={social.label}
+                className="grid size-8 place-items-center rounded-md transition-colors hover:bg-brick-soft"
+              >
+                <img src={social.icon} alt="" className="size-5 object-contain" />
+              </a>
+            ))}
+          </div>
+
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            className="shrink-0 text-brick hover:bg-brick hover:text-paper lg:hidden"
+            onClick={() => setMobileMenuOpen((open) => !open)}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-menu"
+            aria-label={mobileMenuOpen ? "Cerrar menú" : "Abrir menú"}
           >
-            Admisiones
-          </a>
+            {mobileMenuOpen ? <X /> : <Menu />}
+          </Button>
+
+          {mobileMenuOpen && (
+            <div id="mobile-menu" className="col-span-2 border-t border-line pt-3 lg:hidden">
+              <div className="grid gap-1">
+                {menuItems.map((item) => (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="rounded-md px-4 py-3 font-body text-sm font-medium text-ink transition-colors hover:bg-brick hover:text-paper hover:font-bold"
+                  >
+                    {item.label}
+                  </a>
+                ))}
+              </div>
+              <div className="mt-3 flex items-center justify-center gap-3 border-t border-line py-3" aria-label="Redes sociales">
+                {socialLinks.map((social) => (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    aria-label={social.label}
+                    title={social.label}
+                    className="grid size-9 place-items-center rounded-md hover:bg-brick-soft"
+                  >
+                    <img src={social.icon} alt="" className="size-6 object-contain" />
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
         </nav>
       </header>
 
@@ -468,6 +541,15 @@ function Index() {
           </p>
         </div>
       </footer>
+
+      <a
+        href="#admisiones"
+        aria-label="Contactar por WhatsApp"
+        title="WhatsApp"
+        className="fixed bottom-6 right-5 z-40 grid size-14 place-items-center rounded-full bg-brick text-paper shadow-lg transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick focus-visible:ring-offset-2"
+      >
+        <MessageCircle aria-hidden="true" className="size-7" strokeWidth={2.2} />
+      </a>
     </>
   );
 }
