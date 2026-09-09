@@ -49,11 +49,11 @@ const menuItems = [
 ];
 
 const socialLinks = [
-  { label: "Facebook", href: "#", icon: facebookIcon.url },
-  { label: "Instagram", href: "https://www.instagram.com/fcev_oficial?igshid=YmMyMTA2M2Y%3D", icon: instagramIcon.url },
-  { label: "TikTok", href: "#", icon: tiktokIcon.url },
-  { label: "YouTube", href: "#", icon: youtubeIcon.url },
-  { label: "LinkedIn", href: "#", icon: linkedinIcon.url },
+  { label: "Facebook", href: "#", icon: facebookIcon.url, target: "_blank" },
+  { label: "Instagram", href: "https://www.instagram.com/fcev_oficial?igshid=YmMyMTA2M2Y%3D", icon: instagramIcon.url, target: "_blank" },
+  { label: "TikTok", href: "#", icon: tiktokIcon.url, target: "_blank" },
+  { label: "YouTube", href: "#", icon: youtubeIcon.url, target: "_blank" },
+  { label: "LinkedIn", href: "#", icon: linkedinIcon.url, target: "_blank" },
   { label: "Phidias", href: "#plataformas", icon: phidiasIcon.url },
 ];
 
