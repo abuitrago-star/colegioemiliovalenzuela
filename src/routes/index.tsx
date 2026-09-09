@@ -265,6 +265,27 @@ function Index() {
         </section>
 
 
+        <section id="profesores" className="mt-16">
+          <p className="font-mono text-xs uppercase tracking-[0.25em] text-brick">
+            (c) Profesores
+          </p>
+          <h2 className="font-display text-4xl tracking-tight mt-2 mb-6">
+            Un equipo que acompaña
+          </h2>
+          <div className="grid md:grid-cols-3 gap-4">
+            {[
+              { n: "Dirección académica", d: "Coordina el plan de estudios y el seguimiento de cada curso." },
+              { n: "Docentes titulares", d: "Acompañan el día a día del aula y la formación humana." },
+              { n: "Orientación escolar", d: "Apoyo emocional y vocacional para estudiantes y familias." },
+            ].map((t) => (
+              <article key={t.n} className="bg-paper ring-1 ring-line rounded-xl p-6">
+                <h3 className="font-body font-bold text-lg">{t.n}</h3>
+                <p className="font-body text-sm text-ink-soft mt-2 text-pretty">{t.d}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
         <section id="noticias" className="mt-16">
           <div className="flex items-end justify-between mb-6">
             <div>
