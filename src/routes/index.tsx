@@ -23,6 +23,8 @@ export const Route = createFileRoute("/")({
       { name: "description", content: "Fundación Colegio Emilio Valenzuela: un ambiente diferente, una formación humana. Conoce nuestras áreas, admisiones y vida escolar." },
       { property: "og:title", content: "Colegio Emilio Valenzuela — Un ambiente diferente" },
       { property: "og:description", content: "Fundación Colegio Emilio Valenzuela: un ambiente diferente, una formación humana." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
 });
