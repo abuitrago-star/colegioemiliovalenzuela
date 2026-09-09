@@ -173,6 +173,45 @@ function Index() {
           </div>
         </section>
 
+        <section id="quienes-somos" className="mt-16 grid md:grid-cols-2 gap-8 items-start">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-[0.25em] text-brick">
+              (a) Quiénes somos
+            </p>
+            <h2 className="font-display text-4xl tracking-tight mt-2">
+              Un ambiente diferente, una formación humana
+            </h2>
+          </div>
+          <p className="font-body text-ink-soft text-pretty">
+            Somos la Fundación Colegio Emilio Valenzuela: una comunidad donde
+            cada estudiante encuentra un lugar seguro para crecer, preguntar y
+            descubrir su propio camino, del preescolar a la secundaria.
+          </p>
+        </section>
+
+        <section id="plataformas" className="mt-16">
+          <p className="font-mono text-xs uppercase tracking-[0.25em] text-brick">
+            (b) Plataformas
+          </p>
+          <h2 className="font-display text-4xl tracking-tight mt-2 mb-6">
+            Accesos para familias y estudiantes
+          </h2>
+          <div className="grid md:grid-cols-3 gap-4">
+            {["Portal académico", "Aula virtual", "Pagos en línea"].map((p) => (
+              <a
+                key={p}
+                href="#plataformas"
+                className="bg-paper ring-1 ring-line rounded-xl p-6 hover:ring-brick/40 transition-all hover:-translate-y-0.5 block"
+              >
+                <h3 className="font-body font-bold text-lg">{p}</h3>
+                <p className="font-body text-sm text-ink-soft mt-2">
+                  Ingresa con tu usuario institucional.
+                </p>
+              </a>
+            ))}
+          </div>
+        </section>
+
         <section id="areas" className="mt-16">
           <div className="flex items-end justify-between mb-6">
             <div>
