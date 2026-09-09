@@ -50,7 +50,7 @@ const menuItems = [
 
 const socialLinks = [
   { label: "Facebook", href: "#", icon: facebookIcon.url },
-  { label: "Instagram", href: "#", icon: instagramIcon.url },
+  { label: "Instagram", href: "https://www.instagram.com/fcev_oficial?igshid=YmMyMTA2M2Y%3D", icon: instagramIcon.url },
   { label: "TikTok", href: "#", icon: tiktokIcon.url },
   { label: "YouTube", href: "#", icon: youtubeIcon.url },
   { label: "LinkedIn", href: "#", icon: linkedinIcon.url },
