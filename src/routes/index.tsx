@@ -232,21 +232,21 @@ function Index() {
           aria-label="Estadísticas"
         >
           <div className="animate-rise-delay-1 bg-paper ring-1 ring-line rounded-xl p-5">
-            <p className="font-display text-4xl text-brick">900</p>
+            <p className="font-display text-4xl text-brick">Calendario A</p>
             <p className="font-mono text-[11px] uppercase tracking-widest text-ink-soft mt-1">
-              Estudiantes
+              ENERO - DICIEMBRE
             </p>
           </div>
           <div className="animate-rise-delay-1 [animation-delay:80ms] bg-paper ring-1 ring-line rounded-xl p-5">
-            <p className="font-display text-4xl text-brick">180</p>
+            <p className="font-display text-4xl text-brick">Mixto Coeducación</p>
             <p className="font-mono text-[11px] uppercase tracking-widest text-ink-soft mt-1">
-              Docentes
+              CURSOS DIFERENCIADOS POR GÉNERO
             </p>
           </div>
           <div className="animate-rise-delay-1 [animation-delay:160ms] bg-paper ring-1 ring-line rounded-xl p-5">
-            <p className="font-display text-4xl text-brick">61</p>
+            <p className="font-display text-4xl text-brick">Multilingüe</p>
             <p className="font-mono text-[11px] uppercase tracking-widest text-ink-soft mt-1">
-              Años
+              INGLÈS - FRANCÈS - ALEMÁN - PORTUGUÈS - ITALIANO
             </p>
           </div>
         </section>
