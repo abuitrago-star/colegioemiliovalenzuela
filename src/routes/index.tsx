@@ -5,8 +5,8 @@ import { Button } from "@/components/ui/button";
 import newsScienceImage from "../assets/news-science.jpg";
 import newsLibraryImage from "../assets/news-library.jpg";
 import newsSportsImage from "../assets/news-sports.jpg";
-import campus1 from "../assets/campus-1.jpg.asset.json";
-import campus2 from "../assets/campus-2.jpg.asset.json";
+import correoIcon from "../assets/correo-icono.png.asset.json";
+import sgcLogo from "../assets/sgc-logo.png.asset.json";
 import fachada1 from "../assets/fachada-1.jpg.asset.json";
 import fachada2 from "../assets/fachada-2.jpg.asset.json";
 import fachada3 from "../assets/fachada-3.jpg.asset.json";
@@ -37,14 +37,6 @@ export const Route = createFileRoute("/")({
 
 const slides = [
   {
-    src: campus1.url,
-    alt: "Coliseo de ladrillo del Colegio Emilio Valenzuela junto a la cancha de fútbol",
-  },
-  {
-    src: campus2.url,
-    alt: "Zona de juegos y jardines del preescolar del Colegio Emilio Valenzuela",
-  },
-  {
     src: fachada1.url,
     alt: "Patio y jardín del Colegio Emilio Valenzuela con bancas, mesas techadas y árboles",
   },
@@ -67,7 +59,6 @@ const menuItems = [
   { label: "Plataformas", href: "#plataformas" },
   { label: "Formación", href: "#areas" },
   { label: "Admisiones", href: "#admisiones" },
-  { label: "Profesores", href: "#profesores" },
 ];
 
 const aboutSubmenuItems = [
@@ -85,6 +76,44 @@ const socialLinks = [
   { label: "LinkedIn", href: "#", icon: linkedinIcon.url, target: "_blank" },
   { label: "Phidias", href: "#plataformas", icon: phidiasIcon.url },
 ];
+
+const headerLogos = [
+  { label: "Phidias", href: "#plataformas", src: phidiasLogo.url, size: "h-7 w-20" },
+  { label: "Correo", href: "mailto:contactenos@emiliovalenzuela.edu.co", src: correoIcon.url, size: "h-7 w-7" },
+  { label: "SGC", href: "#", src: sgcLogo.url, size: "h-7 w-20" },
+];
+
+function HeaderLogos({ onNavigate }: { onNavigate?: () => void }) {
+  return (
+    <>
+      {headerLogos.map((logo) => (
+        <a
+          key={logo.label}
+          href={logo.href}
+          aria-label={logo.label}
+          title={logo.label}
+          onClick={onNavigate}
+          className="grid h-11 place-items-center rounded-md px-3 transition-colors hover:bg-brick-soft"
+        >
+          <span
+            aria-hidden="true"
+            className={`block ${logo.size} bg-brick`}
+            style={{
+              maskImage: `url(${logo.src})`,
+              WebkitMaskImage: `url(${logo.src})`,
+              maskPosition: "center",
+              WebkitMaskPosition: "center",
+              maskRepeat: "no-repeat",
+              WebkitMaskRepeat: "no-repeat",
+              maskSize: "contain",
+              WebkitMaskSize: "contain",
+            }}
+          />
+        </a>
+      ))}
+    </>
+  );
+}
 
 function HeroSlider() {
   const [active, setActive] = useState(0);
@@ -116,16 +145,14 @@ function HeroSlider() {
 
       <div className="relative z-10 h-full max-w-6xl mx-auto px-5 flex flex-col justify-center items-start">
         <p
-          key={`w-${active}`}
-          className="animate-rise font-mono text-xs md:text-sm uppercase tracking-[0.3em] text-paper/80"
+                    className="animate-rise font-mono text-xs md:text-sm uppercase tracking-[0.3em] text-paper/80"
         >
           Bienvenidos al Emilio Valenzuela
         </p>
         <h1
-          key={`h-${active}`}
-          className="animate-rise-delay-1 mt-4 font-display text-5xl md:text-7xl lg:text-8xl leading-[0.95] tracking-tight text-paper text-balance max-w-[18ch]"
+                    className="animate-rise-delay-1 mt-4 font-display text-5xl md:text-7xl lg:text-8xl leading-[0.95] tracking-tight text-paper text-balance max-w-[18ch]"
         >
-          The best place to enjoy learning
+          Un ambiente distinto, una formación humana
         </h1>
         <div className="animate-rise-delay-2 mt-8 flex flex-wrap gap-3">
           <a
@@ -175,7 +202,7 @@ function Index() {
             <img
               src={logoEmilio.url}
               alt="Fundación Colegio Emilio Valenzuela"
-              className="h-16 w-auto max-w-full object-contain sm:h-[4.5rem]"
+              className="h-20 w-auto max-w-full object-contain sm:h-24"
             />
           </a>
           <div className="hidden min-w-0 items-center justify-center gap-0.5 lg:flex xl:gap-1">
@@ -252,28 +279,8 @@ function Index() {
             )}
           </div>
 
-          <div className="hidden shrink-0 items-center lg:flex" aria-label="Plataforma Phidias">
-            <a
-              href="#plataformas"
-              aria-label="Phidias"
-              title="Phidias"
-              className="grid h-11 place-items-center rounded-md px-3 transition-colors hover:bg-brick-soft"
-            >
-              <span
-                aria-hidden="true"
-                className="block h-7 w-20 bg-brick"
-                style={{
-                  maskImage: `url(${phidiasLogo.url})`,
-                  WebkitMaskImage: `url(${phidiasLogo.url})`,
-                  maskPosition: "center",
-                  WebkitMaskPosition: "center",
-                  maskRepeat: "no-repeat",
-                  WebkitMaskRepeat: "no-repeat",
-                  maskSize: "contain",
-                  WebkitMaskSize: "contain",
-                }}
-              />
-            </a>
+          <div className="hidden shrink-0 items-center gap-1 lg:flex" aria-label="Plataformas">
+            <HeaderLogos />
           </div>
 
           <Button
@@ -349,29 +356,8 @@ function Index() {
                   ),
                 )}
               </div>
-              <div className="mt-3 flex items-center justify-center border-t border-line py-3" aria-label="Plataforma Phidias">
-                <a
-                  href="#plataformas"
-                  aria-label="Phidias"
-                  title="Phidias"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="grid h-11 place-items-center rounded-md px-4 transition-colors hover:bg-brick-soft"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="block h-8 w-24 bg-brick"
-                    style={{
-                      maskImage: `url(${phidiasLogo.url})`,
-                      WebkitMaskImage: `url(${phidiasLogo.url})`,
-                      maskPosition: "center",
-                      WebkitMaskPosition: "center",
-                      maskRepeat: "no-repeat",
-                      WebkitMaskRepeat: "no-repeat",
-                      maskSize: "contain",
-                      WebkitMaskSize: "contain",
-                    }}
-                  />
-                </a>
+              <div className="mt-3 flex items-center justify-center gap-2 border-t border-line py-3" aria-label="Plataformas">
+                <HeaderLogos onNavigate={() => setMobileMenuOpen(false)} />
               </div>
             </div>
           )}
