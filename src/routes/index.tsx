@@ -7,6 +7,10 @@ import newsLibraryImage from "../assets/news-library.jpg";
 import newsSportsImage from "../assets/news-sports.jpg";
 import campus1 from "../assets/campus-1.jpg.asset.json";
 import campus2 from "../assets/campus-2.jpg.asset.json";
+import fachada1 from "../assets/fachada-1.jpg.asset.json";
+import fachada2 from "../assets/fachada-2.jpg.asset.json";
+import fachada3 from "../assets/fachada-3.jpg.asset.json";
+import fachada4 from "../assets/fachada-4.jpg.asset.json";
 import logoEmilio from "../assets/logo-emilio.png.asset.json";
 import instagramIcon from "../assets/social/instagram.png.asset.json";
 import youtubeIcon from "../assets/social/youtube.png.asset.json";
@@ -39,6 +43,22 @@ const slides = [
   {
     src: campus2.url,
     alt: "Zona de juegos y jardines del preescolar del Colegio Emilio Valenzuela",
+  },
+  {
+    src: fachada1.url,
+    alt: "Patio y jardín del Colegio Emilio Valenzuela con bancas, mesas techadas y árboles",
+  },
+  {
+    src: fachada2.url,
+    alt: "Patio de recreo infantil con juegos frente a la fachada de ladrillo del colegio",
+  },
+  {
+    src: fachada3.url,
+    alt: "Entrada de la biblioteca del Colegio Emilio Valenzuela con arco de ladrillo y jardín",
+  },
+  {
+    src: fachada4.url,
+    alt: "Patio con césped y juegos infantiles frente al edificio de ladrillo de dos plantas",
   },
 ];
 
