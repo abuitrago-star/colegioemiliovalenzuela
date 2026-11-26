@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Menu, MessageCircle, X } from "lucide-react";
+import { ChevronDown, Menu, MessageCircle, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import newsScienceImage from "../assets/news-science.jpg";
 import newsLibraryImage from "../assets/news-library.jpg";
@@ -14,6 +14,7 @@ import facebookIcon from "../assets/social/facebook.png.asset.json";
 import linkedinIcon from "../assets/social/linkedin.png.asset.json";
 import tiktokIcon from "../assets/social/tiktok.png.asset.json";
 import phidiasIcon from "../assets/social/phidias.png.asset.json";
+import phidiasLogo from "../assets/logo-phidias.png.asset.json";
 import pseLogo from "../assets/logo-pse-blanco.png.asset.json";
 
 export const Route = createFileRoute("/")({
@@ -49,6 +50,13 @@ const menuItems = [
   { label: "Profesores", href: "#profesores" },
 ];
 
+const aboutSubmenuItems = [
+  { label: "El colegio", href: "#quienes-somos" },
+  { label: "Servicios", href: "#areas" },
+  { label: "PEI 2027", href: "#" },
+  { label: "Política de protección de datos", href: "#" },
+];
+
 const socialLinks = [
   { label: "Facebook", href: "#", icon: facebookIcon.url, target: "_blank" },
   { label: "Instagram", href: "https://www.instagram.com/fcev_oficial?igshid=YmMyMTA2M2Y%3D", icon: instagramIcon.url, target: "_blank" },
@@ -79,8 +87,8 @@ function HeroSlider() {
           key={slide.src}
           src={slide.src}
           alt={slide.alt}
-          className={`absolute inset-0 size-full object-cover transition-opacity duration-1000 ${
-            i === active ? "opacity-100 animate-slow-zoom" : "opacity-0"
+          className={`absolute inset-0 size-full object-cover animate-slow-zoom transition-opacity duration-[2200ms] ease-in-out ${
+            i === active ? "opacity-100" : "opacity-0"
           }`}
         />
       ))}
@@ -133,6 +141,8 @@ function HeroSlider() {
 
 function Index() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [aboutMenuOpen, setAboutMenuOpen] = useState(false);
+  const [mobileAboutOpen, setMobileAboutOpen] = useState(false);
 
   return (
     <>
@@ -145,35 +155,105 @@ function Index() {
             <img
               src={logoEmilio.url}
               alt="Fundación Colegio Emilio Valenzuela"
-              className="h-14 w-auto max-w-full object-contain sm:h-16"
+              className="h-16 w-auto max-w-full object-contain sm:h-[4.5rem]"
             />
           </a>
           <div className="hidden min-w-0 items-center justify-center gap-0.5 lg:flex xl:gap-1">
-            {menuItems.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                className="rounded-md px-2 py-2 font-body text-xs font-medium text-ink-soft transition-all hover:bg-brick hover:text-paper hover:font-bold xl:px-3 xl:text-sm"
-              >
-                {item.label}
-              </a>
-            ))}
+            {menuItems.map((item) =>
+              item.label === "Quiénes somos" ? (
+                <div
+                  key={item.label}
+                  className="relative"
+                  onMouseEnter={() => setAboutMenuOpen(true)}
+                  onMouseLeave={() => setAboutMenuOpen(false)}
+                  onFocusCapture={() => setAboutMenuOpen(true)}
+                  onBlurCapture={(event) => {
+                    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+                      setAboutMenuOpen(false);
+                    }
+                  }}
+                  onKeyDown={(event) => {
+                    if (event.key === "Escape") {
+                      setAboutMenuOpen(false);
+                      event.currentTarget.querySelector("button")?.focus();
+                    }
+                  }}
+                >
+                  <button
+                    type="button"
+                    aria-expanded={aboutMenuOpen}
+                    aria-controls="about-submenu"
+                    onClick={() => setAboutMenuOpen((open) => !open)}
+                    className={`flex items-center gap-1 rounded-md px-2 py-2 font-body text-xs font-medium transition-all hover:bg-brick hover:font-bold hover:text-paper xl:px-3 xl:text-sm ${
+                      aboutMenuOpen ? "bg-brick font-bold text-paper" : "text-ink-soft"
+                    }`}
+                  >
+                    {item.label}
+                    <ChevronDown
+                      aria-hidden="true"
+                      className={`size-3.5 transition-transform duration-300 ${aboutMenuOpen ? "rotate-180" : ""}`}
+                    />
+                  </button>
+                  <div
+                    id="about-submenu"
+                    role="menu"
+                    aria-hidden={!aboutMenuOpen}
+                    className={`absolute left-1/2 top-full z-50 w-72 -translate-x-1/2 pt-2 transition-all duration-300 ease-out ${
+                      aboutMenuOpen
+                        ? "pointer-events-auto translate-y-0 scale-100 opacity-100"
+                        : "pointer-events-none translate-y-2 scale-[0.98] opacity-0"
+                    }`}
+                  >
+                    <div className="overflow-hidden rounded-xl bg-paper p-2 shadow-xl ring-1 ring-line">
+                      {aboutSubmenuItems.map((subitem) => (
+                        <a
+                          key={subitem.label}
+                          role="menuitem"
+                          tabIndex={aboutMenuOpen ? 0 : -1}
+                          href={subitem.href}
+                          onClick={() => setAboutMenuOpen(false)}
+                          className="block rounded-lg px-4 py-3 font-body text-sm font-medium text-ink transition-all hover:bg-brick hover:font-semibold hover:text-paper"
+                        >
+                          {subitem.label}
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  className="rounded-md px-2 py-2 font-body text-xs font-medium text-ink-soft transition-all hover:bg-brick hover:font-bold hover:text-paper xl:px-3 xl:text-sm"
+                >
+                  {item.label}
+                </a>
+              ),
+            )}
           </div>
 
-          <div className="hidden shrink-0 items-center gap-1 lg:flex" aria-label="Redes sociales">
-            {socialLinks.map((social) => (
-              <a
-                key={social.label}
-                href={social.href}
-                target={social.target}
-                rel={social.target === "_blank" ? "noopener noreferrer" : undefined}
-                aria-label={social.label}
-                title={social.label}
-                className="grid size-8 place-items-center rounded-md transition-colors hover:bg-brick-soft"
-              >
-                <img src={social.icon} alt="" className="size-5 object-contain" />
-              </a>
-            ))}
+          <div className="hidden shrink-0 items-center lg:flex" aria-label="Plataforma Phidias">
+            <a
+              href="#plataformas"
+              aria-label="Phidias"
+              title="Phidias"
+              className="grid h-11 place-items-center rounded-md px-3 transition-colors hover:bg-brick-soft"
+            >
+              <span
+                aria-hidden="true"
+                className="block h-7 w-20 bg-brick"
+                style={{
+                  maskImage: `url(${phidiasLogo.url})`,
+                  WebkitMaskImage: `url(${phidiasLogo.url})`,
+                  maskPosition: "center",
+                  WebkitMaskPosition: "center",
+                  maskRepeat: "no-repeat",
+                  WebkitMaskRepeat: "no-repeat",
+                  maskSize: "contain",
+                  WebkitMaskSize: "contain",
+                }}
+              />
+            </a>
           </div>
 
           <Button
@@ -192,31 +272,86 @@ function Index() {
           {mobileMenuOpen && (
             <div id="mobile-menu" className="col-span-2 border-t border-line pt-3 lg:hidden">
               <div className="grid gap-1">
-                {menuItems.map((item) => (
-                  <a
-                    key={item.label}
-                    href={item.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="rounded-md px-4 py-3 font-body text-sm font-medium text-ink transition-colors hover:bg-brick hover:text-paper hover:font-bold"
-                  >
-                    {item.label}
-                  </a>
-                ))}
+                {menuItems.map((item) =>
+                  item.label === "Quiénes somos" ? (
+                    <div key={item.label}>
+                      <button
+                        type="button"
+                        aria-expanded={mobileAboutOpen}
+                        aria-controls="mobile-about-submenu"
+                        onClick={() => setMobileAboutOpen((open) => !open)}
+                        className={`flex w-full items-center justify-between rounded-md px-4 py-3 text-left font-body text-sm font-medium transition-colors hover:bg-brick hover:font-bold hover:text-paper ${
+                          mobileAboutOpen ? "bg-brick font-bold text-paper" : "text-ink"
+                        }`}
+                      >
+                        {item.label}
+                        <ChevronDown
+                          aria-hidden="true"
+                          className={`size-4 transition-transform duration-300 ${mobileAboutOpen ? "rotate-180" : ""}`}
+                        />
+                      </button>
+                      <div
+                        id="mobile-about-submenu"
+                        aria-hidden={!mobileAboutOpen}
+                        className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+                          mobileAboutOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                        }`}
+                      >
+                        <div className="overflow-hidden">
+                          <div className="ml-4 grid gap-1 border-l border-line py-1 pl-3">
+                            {aboutSubmenuItems.map((subitem) => (
+                              <a
+                                key={subitem.label}
+                                href={subitem.href}
+                                tabIndex={mobileAboutOpen ? 0 : -1}
+                                onClick={() => {
+                                  setMobileAboutOpen(false);
+                                  setMobileMenuOpen(false);
+                                }}
+                                className="rounded-md px-3 py-2.5 font-body text-sm font-medium text-ink-soft transition-colors hover:bg-brick hover:font-semibold hover:text-paper"
+                              >
+                                {subitem.label}
+                              </a>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  ) : (
+                    <a
+                      key={item.label}
+                      href={item.href}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="rounded-md px-4 py-3 font-body text-sm font-medium text-ink transition-colors hover:font-bold hover:bg-brick hover:text-paper"
+                    >
+                      {item.label}
+                    </a>
+                  ),
+                )}
               </div>
-              <div className="mt-3 flex items-center justify-center gap-3 border-t border-line py-3" aria-label="Redes sociales">
-                {socialLinks.map((social) => (
-                  <a
-                    key={social.label}
-                    href={social.href}
-                    target={social.target}
-                    rel={social.target === "_blank" ? "noopener noreferrer" : undefined}
-                    aria-label={social.label}
-                    title={social.label}
-                    className="grid size-9 place-items-center rounded-md hover:bg-brick-soft"
-                  >
-                    <img src={social.icon} alt="" className="size-6 object-contain" />
-                  </a>
-                ))}
+              <div className="mt-3 flex items-center justify-center border-t border-line py-3" aria-label="Plataforma Phidias">
+                <a
+                  href="#plataformas"
+                  aria-label="Phidias"
+                  title="Phidias"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="grid h-11 place-items-center rounded-md px-4 transition-colors hover:bg-brick-soft"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="block h-8 w-24 bg-brick"
+                    style={{
+                      maskImage: `url(${phidiasLogo.url})`,
+                      WebkitMaskImage: `url(${phidiasLogo.url})`,
+                      maskPosition: "center",
+                      WebkitMaskPosition: "center",
+                      maskRepeat: "no-repeat",
+                      WebkitMaskRepeat: "no-repeat",
+                      maskSize: "contain",
+                      WebkitMaskSize: "contain",
+                    }}
+                  />
+                </a>
               </div>
             </div>
           )}
@@ -228,7 +363,7 @@ function Index() {
       <main className="max-w-6xl mx-auto px-5">
         <section
           id="estudiantes"
-          className="grid grid-cols-3 gap-3 mt-4"
+          className="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-3"
           aria-label="Estadísticas"
         >
           <div className="animate-rise-delay-1 bg-paper ring-1 ring-line rounded-xl p-5">
@@ -581,7 +716,7 @@ function Index() {
         href="#admisiones"
         aria-label="Contactar por WhatsApp"
         title="WhatsApp"
-        className="fixed bottom-6 right-5 z-40 grid size-14 place-items-center rounded-full bg-brick text-paper shadow-lg transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick focus-visible:ring-offset-2"
+        className="fixed bottom-10 right-5 z-40 grid size-14 place-items-center rounded-full bg-brick text-paper shadow-lg transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick focus-visible:ring-offset-2"
       >
         <MessageCircle aria-hidden="true" className="size-7" strokeWidth={2.2} />
       </a>

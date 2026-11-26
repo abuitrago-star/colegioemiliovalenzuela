@@ -160,7 +160,7 @@
 }
 
 @utility animate-slow-zoom {
-  animation: slow-zoom 8s ease-out both;
+  animation: slow-zoom 16s ease-in-out infinite alternate;
 }
 
 @keyframes sweep {
