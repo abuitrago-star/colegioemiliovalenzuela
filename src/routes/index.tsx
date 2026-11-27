@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { ChevronDown, Menu, MessageCircle, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import newsScienceImage from "../assets/news-science.jpg";
@@ -10,6 +10,7 @@ import sgcLogo from "../assets/sgc-logo.png.asset.json";
 import libroIcon from "../assets/libro-icono.png.asset.json";
 import cronogramaIcon from "../assets/cronograma-icono.png.asset.json";
 import comedorIcon from "../assets/comedor-icono.png.asset.json";
+import pqrsIcon from "../assets/pqrs-icono.png.asset.json";
 import fachada1 from "../assets/fachada-1.jpg.asset.json";
 import fachada2 from "../assets/fachada-2.jpg.asset.json";
 import fachada3 from "../assets/fachada-3.jpg.asset.json";
@@ -88,7 +89,8 @@ const submenus: Record<string, { label: string; href: string }[]> = {
 const quickLinks = [
   { label: "Cronograma", href: "#", src: cronogramaIcon.url },
   { label: "Manual de convivencia", href: "#", src: libroIcon.url },
-  { label: "Comedor", href: "#", src: comedorIcon.url },
+  { label: "Restaurante", href: "#", src: comedorIcon.url },
+  { label: "PQRS", href: "#", src: pqrsIcon.url },
 ];
 
 const socialLinks = [
@@ -101,7 +103,7 @@ const socialLinks = [
 ];
 
 const headerLogos = [
-  { label: "Phidias", href: "#plataformas", src: phidiasLogo.url, size: "h-6 w-14" },
+  { label: "Phidias", href: "#plataformas", src: phidiasLogo.url, size: "h-8 w-20" },
   { label: "Correo", href: "mailto:contactenos@emiliovalenzuela.edu.co", src: correoIcon.url, size: "h-6 w-14" },
   { label: "SGC", href: "#", src: sgcLogo.url, size: "h-6 w-14" },
 ];
@@ -750,8 +752,7 @@ function Index() {
             key={link.label}
             href={link.href}
             aria-label={link.label}
-            title={link.label}
-            className="grid size-11 place-items-center rounded-full transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper"
+            className="group relative grid size-11 place-items-center rounded-full transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper"
           >
             <span
               aria-hidden="true"
@@ -767,18 +768,51 @@ function Index() {
                 WebkitMaskSize: "contain",
               }}
             />
+            <Tip>{link.label}</Tip>
           </a>
         ))}
       </nav>
 
-      <a
-        href="#admisiones"
+      <WhatsAppButton />
+    </>
+  );
+}
+
+function Tip({ children }: { children: ReactNode }) {
+  return (
+    <span className="pointer-events-none absolute right-full top-1/2 mr-3 -translate-y-1/2 translate-x-2 whitespace-nowrap rounded-md bg-brick px-3 py-1.5 text-sm font-semibold text-paper opacity-0 shadow-lg transition-all duration-300 ease-out group-hover:translate-x-0 group-hover:opacity-100">
+      {children}
+    </span>
+  );
+}
+
+function WhatsAppButton() {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="fixed bottom-10 right-5 z-40">
+      {open && (
+        <div
+          role="dialog"
+          aria-label="¿Con quién quieres comunicarte?"
+          className="absolute bottom-full right-0 mb-3 w-64 animate-rise rounded-xl bg-paper p-4 text-ink shadow-xl ring-1 ring-line"
+        >
+          <p className="text-sm font-semibold">¿Con quién quieres comunicarte?</p>
+          <div className="mt-3 flex flex-col gap-2">
+            <a href="https://wa.me/573124804441" target="_blank" rel="noopener noreferrer" className="rounded-lg bg-brick px-3 py-2 text-center text-sm font-semibold text-paper transition-opacity hover:opacity-90">Admisiones</a>
+            <a href="https://wa.me/573208399660" target="_blank" rel="noopener noreferrer" className="rounded-lg border border-brick px-3 py-2 text-center text-sm font-semibold text-brick transition-colors hover:bg-brick hover:text-paper">Gestiones internas</a>
+          </div>
+        </div>
+      )}
+      <button
+        type="button"
         aria-label="Contactar por WhatsApp"
-        title="WhatsApp"
-        className="fixed bottom-10 right-5 z-40 grid size-14 place-items-center rounded-full bg-brick text-paper shadow-lg transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick focus-visible:ring-offset-2"
+        aria-expanded={open}
+        onClick={() => setOpen((v) => !v)}
+        className="group relative grid size-14 place-items-center rounded-full bg-brick text-paper shadow-lg transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick focus-visible:ring-offset-2"
       >
         <MessageCircle aria-hidden="true" className="size-7" strokeWidth={2.2} />
-      </a>
-    </>
+        {!open && <Tip>Comunícate</Tip>}
+      </button>
+    </div>
   );
 }
