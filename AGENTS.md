@@ -8,3 +8,6 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Extend dropdowns through the existing navigation submenu registry; omit destinations that have not been supplied rather than inventing routes.
+- Use the shared Radix Popover for floating contact choices so dismissal, focus management, and collision-aware placement remain consistent.

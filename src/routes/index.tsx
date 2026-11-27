@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import { ChevronDown, Menu, MessageCircle, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import newsScienceImage from "../assets/news-science.jpg";
 import newsLibraryImage from "../assets/news-library.jpg";
 import newsSportsImage from "../assets/news-sports.jpg";
@@ -81,9 +82,20 @@ const platformSubmenuItems = [
   { label: "Griky", href: "#" },
 ];
 
-const submenus: Record<string, { label: string; href: string }[]> = {
+const formationSubmenuItems = [
+  { label: "Preescolar" },
+  { label: "Primaria" },
+  { label: "Bachillerato" },
+  { label: "Cronograma institucional" },
+  { label: "Manual de convivencia" },
+  { label: "Extracurriculares" },
+  { label: "Red Papaz" },
+];
+
+const submenus: Record<string, { label: string; href?: string }[]> = {
   "Quiénes somos": aboutSubmenuItems,
   Plataformas: platformSubmenuItems,
+  Formación: formationSubmenuItems,
 };
 
 const quickLinks = [
@@ -168,7 +180,7 @@ function HeroSlider() {
       ))}
       <div className="absolute inset-0 bg-ink/60" />
 
-      <div className="relative z-10 h-full max-w-6xl mx-auto px-5 flex flex-col justify-center items-start">
+      <div className="relative z-10 h-full w-full px-5 sm:px-10 lg:px-16 flex flex-col justify-center items-start">
         <p
                     className="animate-rise font-mono text-xs md:text-sm uppercase tracking-[0.3em] text-paper/80"
         >
@@ -251,13 +263,14 @@ function Index() {
                     }
                   }}
                 >
-                  <button
+                  <Button
+                    variant="ghost"
                     type="button"
                     aria-expanded={openMenu === item.label}
                     aria-controls={`submenu-${item.href.slice(1)}`}
                     onClick={() => setOpenMenu((open) => (open === item.label ? null : item.label))}
-                    className={`flex items-center gap-1 rounded-md px-3 py-2.5 font-body text-sm font-medium transition-all hover:bg-brick hover:font-bold hover:text-paper xl:px-4 xl:text-base ${
-                      openMenu === item.label ? "bg-brick font-bold text-paper" : "text-ink-soft"
+                    className={`h-auto flex items-center gap-1 rounded-md px-3 py-2.5 font-body text-sm font-medium transition-all hover:bg-brick hover:font-bold hover:text-paper xl:px-4 xl:text-base ${
+                      openMenu === item.label ? "bg-brick font-bold text-paper" : "text-navigation"
                     }`}
                   >
                     {item.label}
@@ -265,7 +278,7 @@ function Index() {
                       aria-hidden="true"
                       className={`size-3.5 transition-transform duration-300 ${openMenu === item.label ? "rotate-180" : ""}`}
                     />
-                  </button>
+                  </Button>
                   <div
                     id={`submenu-${item.href.slice(1)}`}
                     role="menu"
@@ -277,13 +290,17 @@ function Index() {
                     }`}
                   >
                     <div className="overflow-hidden rounded-xl bg-paper p-2 shadow-xl ring-1 ring-line">
-                      {submenus[item.label]!.map((subitem) => (
+                      {(submenus[item.label] ?? []).map((subitem) => (
                         <a
                           key={subitem.label}
                           role="menuitem"
                           tabIndex={openMenu === item.label ? 0 : -1}
                           href={subitem.href}
-                          onClick={() => setOpenMenu(null)}
+                          aria-disabled={!subitem.href}
+                          onClick={(event) => {
+                            if (!subitem.href) { event.preventDefault(); return; }
+                            setOpenMenu(null);
+                          }}
                           className="block rounded-lg px-4 py-3 font-body text-sm font-medium text-ink transition-all hover:bg-brick hover:font-semibold hover:text-paper"
                         >
                           {subitem.label}
@@ -296,7 +313,7 @@ function Index() {
                 <a
                   key={item.label}
                   href={item.href}
-                  className="rounded-md px-3 py-2.5 font-body text-sm font-medium text-ink-soft transition-all hover:bg-brick hover:font-bold hover:text-paper xl:px-4 xl:text-base"
+                  className="rounded-md px-3 py-2.5 font-body text-sm font-medium text-navigation transition-all hover:bg-brick hover:font-bold hover:text-paper xl:px-4 xl:text-base"
                 >
                   {item.label}
                 </a>
@@ -327,13 +344,14 @@ function Index() {
                 {menuItems.map((item) =>
                   submenus[item.label] ? (
                     <div key={item.label}>
-                      <button
+                      <Button
+                        variant="ghost"
                         type="button"
                         aria-expanded={mobileOpenMenu === item.label}
                         aria-controls={`mobile-submenu-${item.href.slice(1)}`}
                         onClick={() => setMobileOpenMenu((open) => (open === item.label ? null : item.label))}
-                        className={`flex w-full items-center justify-between rounded-md px-4 py-3 text-left font-body text-sm font-medium transition-colors hover:bg-brick hover:font-bold hover:text-paper ${
-                          mobileOpenMenu === item.label ? "bg-brick font-bold text-paper" : "text-ink"
+                        className={`h-auto flex w-full items-center justify-between rounded-md px-4 py-3 text-left font-body text-sm font-medium transition-colors hover:bg-brick hover:font-bold hover:text-paper ${
+                          mobileOpenMenu === item.label ? "bg-brick font-bold text-paper" : "text-navigation"
                         }`}
                       >
                         {item.label}
@@ -341,7 +359,7 @@ function Index() {
                           aria-hidden="true"
                           className={`size-4 transition-transform duration-300 ${mobileOpenMenu === item.label ? "rotate-180" : ""}`}
                         />
-                      </button>
+                      </Button>
                       <div
                         id={`mobile-submenu-${item.href.slice(1)}`}
                         aria-hidden={mobileOpenMenu !== item.label}
@@ -351,12 +369,14 @@ function Index() {
                       >
                         <div className="overflow-hidden">
                           <div className="ml-4 grid gap-1 border-l border-line py-1 pl-3">
-                            {submenus[item.label]!.map((subitem) => (
+                            {(submenus[item.label] ?? []).map((subitem) => (
                               <a
                                 key={subitem.label}
                                 href={subitem.href}
+                          aria-disabled={!subitem.href}
                                 tabIndex={mobileOpenMenu === item.label ? 0 : -1}
-                                onClick={() => {
+                                onClick={(event) => {
+                                  if (!subitem.href) { event.preventDefault(); return; }
                                   setMobileOpenMenu(null);
                                   setMobileMenuOpen(false);
                                 }}
@@ -374,7 +394,7 @@ function Index() {
                       key={item.label}
                       href={item.href}
                       onClick={() => setMobileMenuOpen(false)}
-                      className="rounded-md px-4 py-3 font-body text-sm font-medium text-ink transition-colors hover:font-bold hover:bg-brick hover:text-paper"
+                      className="rounded-md px-4 py-3 font-body text-sm font-medium text-navigation transition-colors hover:font-bold hover:bg-brick hover:text-paper"
                     >
                       {item.label}
                     </a>
@@ -790,29 +810,47 @@ function WhatsAppButton() {
   const [open, setOpen] = useState(false);
   return (
     <div className="fixed bottom-10 right-5 z-40">
-      {open && (
-        <div
-          role="dialog"
+      <Popover open={open} onOpenChange={setOpen}>
+        <PopoverTrigger asChild>
+          <Button
+            type="button"
+            aria-label="Contactar por WhatsApp"
+            variant="ghost"
+            className="group relative grid size-14 place-items-center rounded-full bg-brick text-paper shadow-lg transition-transform hover:scale-105 hover:bg-brick hover:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick focus-visible:ring-offset-2 [&_svg]:size-7"
+          >
+            <MessageCircle aria-hidden="true" strokeWidth={2.2} />
+            {!open && <Tip>Comunícate</Tip>}
+          </Button>
+        </PopoverTrigger>
+        <PopoverContent
+          side="left"
+          align="end"
+          sideOffset={16}
+          collisionPadding={12}
           aria-label="¿Con quién quieres comunicarte?"
-          className="absolute bottom-full right-0 mb-3 w-64 animate-rise rounded-xl bg-paper p-4 text-ink shadow-xl ring-1 ring-line"
+          className="w-64 max-w-[calc(100vw-6rem)] rounded-xl border-line bg-paper/80 p-4 text-ink shadow-xl backdrop-blur-sm"
         >
-          <p className="text-sm font-semibold">¿Con quién quieres comunicarte?</p>
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            aria-label="Cerrar ventana de contacto"
+            onClick={() => setOpen(false)}
+            className="absolute right-1 top-1 size-7 text-ink hover:bg-brick-soft"
+          >
+            <X aria-hidden="true" />
+          </Button>
+          <p className="px-1 pt-5 text-center text-sm font-semibold">¿Con quién quieres comunicarte?</p>
           <div className="mt-3 flex flex-col gap-2">
-            <a href="https://wa.me/573124804441" target="_blank" rel="noopener noreferrer" className="rounded-lg bg-brick px-3 py-2 text-center text-sm font-semibold text-paper transition-opacity hover:opacity-90">Admisiones</a>
-            <a href="https://wa.me/573208399660" target="_blank" rel="noopener noreferrer" className="rounded-lg border border-brick px-3 py-2 text-center text-sm font-semibold text-brick transition-colors hover:bg-brick hover:text-paper">Gestiones internas</a>
+            <Button asChild className="h-auto rounded-lg bg-brick px-3 py-2 text-center text-sm font-semibold text-paper hover:bg-brick/90">
+              <a href="https://wa.me/573124804441" target="_blank" rel="noopener noreferrer">Admisiones</a>
+            </Button>
+            <Button asChild variant="outline" className="h-auto rounded-lg border-brick bg-transparent px-3 py-2 text-center text-sm font-semibold text-brick hover:bg-brick hover:text-paper">
+              <a href="https://wa.me/573208399660" target="_blank" rel="noopener noreferrer">Gestiones internas</a>
+            </Button>
           </div>
-        </div>
-      )}
-      <button
-        type="button"
-        aria-label="Contactar por WhatsApp"
-        aria-expanded={open}
-        onClick={() => setOpen((v) => !v)}
-        className="group relative grid size-14 place-items-center rounded-full bg-brick text-paper shadow-lg transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick focus-visible:ring-offset-2"
-      >
-        <MessageCircle aria-hidden="true" className="size-7" strokeWidth={2.2} />
-        {!open && <Tip>Comunícate</Tip>}
-      </button>
+        </PopoverContent>
+      </Popover>
     </div>
   );
 }
