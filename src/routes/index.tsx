@@ -7,6 +7,9 @@ import newsLibraryImage from "../assets/news-library.jpg";
 import newsSportsImage from "../assets/news-sports.jpg";
 import correoIcon from "../assets/correo-icono.png.asset.json";
 import sgcLogo from "../assets/sgc-logo.png.asset.json";
+import libroIcon from "../assets/libro-icono.png.asset.json";
+import cronogramaIcon from "../assets/cronograma-icono.png.asset.json";
+import comedorIcon from "../assets/comedor-icono.png.asset.json";
 import fachada1 from "../assets/fachada-1.jpg.asset.json";
 import fachada2 from "../assets/fachada-2.jpg.asset.json";
 import fachada3 from "../assets/fachada-3.jpg.asset.json";
@@ -68,6 +71,26 @@ const aboutSubmenuItems = [
   { label: "Política de protección de datos", href: "#" },
 ];
 
+const platformSubmenuItems = [
+  { label: "Phidias", href: "#" },
+  { label: "CodePay", href: "#" },
+  { label: "UNO¡", href: "#" },
+  { label: "Moodle", href: "#" },
+  { label: "La culturethèque", href: "#" },
+  { label: "Griky", href: "#" },
+];
+
+const submenus: Record<string, { label: string; href: string }[]> = {
+  "Quiénes somos": aboutSubmenuItems,
+  Plataformas: platformSubmenuItems,
+};
+
+const quickLinks = [
+  { label: "Cronograma", href: "#", src: cronogramaIcon.url },
+  { label: "Manual de convivencia", href: "#", src: libroIcon.url },
+  { label: "Comedor", href: "#", src: comedorIcon.url },
+];
+
 const socialLinks = [
   { label: "Facebook", href: "#", icon: facebookIcon.url, target: "_blank" },
   { label: "Instagram", href: "https://www.instagram.com/fcev_oficial?igshid=YmMyMTA2M2Y%3D", icon: instagramIcon.url, target: "_blank" },
@@ -78,9 +101,9 @@ const socialLinks = [
 ];
 
 const headerLogos = [
-  { label: "Phidias", href: "#plataformas", src: phidiasLogo.url, size: "h-7 w-20" },
-  { label: "Correo", href: "mailto:contactenos@emiliovalenzuela.edu.co", src: correoIcon.url, size: "h-7 w-7" },
-  { label: "SGC", href: "#", src: sgcLogo.url, size: "h-7 w-20" },
+  { label: "Phidias", href: "#plataformas", src: phidiasLogo.url, size: "h-6 w-14" },
+  { label: "Correo", href: "mailto:contactenos@emiliovalenzuela.edu.co", src: correoIcon.url, size: "h-6 w-14" },
+  { label: "SGC", href: "#", src: sgcLogo.url, size: "h-6 w-14" },
 ];
 
 function HeaderLogos({ onNavigate }: { onNavigate?: () => void }) {
@@ -93,7 +116,7 @@ function HeaderLogos({ onNavigate }: { onNavigate?: () => void }) {
           aria-label={logo.label}
           title={logo.label}
           onClick={onNavigate}
-          className="grid h-11 place-items-center rounded-md px-3 transition-colors hover:bg-brick-soft"
+          className="grid h-11 place-items-center rounded-md px-1.5 transition-colors hover:bg-brick-soft"
         >
           <span
             aria-hidden="true"
@@ -150,9 +173,9 @@ function HeroSlider() {
           Bienvenidos al Emilio Valenzuela
         </p>
         <h1
-                    className="animate-rise-delay-1 mt-4 font-display text-5xl md:text-7xl lg:text-8xl leading-[0.95] tracking-tight text-paper text-balance max-w-[18ch]"
+                    className="animate-rise-delay-1 mt-4 font-display text-4xl md:text-6xl lg:text-7xl leading-[1.05] tracking-tight text-paper"
         >
-          Un ambiente distinto, una formación humana
+          Un ambiente diferente,<br />una formación humana
         </h1>
         <div className="animate-rise-delay-2 mt-8 flex flex-wrap gap-3">
           <a
@@ -188,8 +211,8 @@ function HeroSlider() {
 
 function Index() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [aboutMenuOpen, setAboutMenuOpen] = useState(false);
-  const [mobileAboutOpen, setMobileAboutOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const [mobileOpenMenu, setMobileOpenMenu] = useState<string | null>(null);
 
   return (
     <>
@@ -207,58 +230,58 @@ function Index() {
           </a>
           <div className="hidden min-w-0 items-center justify-center gap-0.5 lg:flex xl:gap-1">
             {menuItems.map((item) =>
-              item.label === "Quiénes somos" ? (
+              submenus[item.label] ? (
                 <div
                   key={item.label}
                   className="relative"
-                  onMouseEnter={() => setAboutMenuOpen(true)}
-                  onMouseLeave={() => setAboutMenuOpen(false)}
-                  onFocusCapture={() => setAboutMenuOpen(true)}
+                  onMouseEnter={() => setOpenMenu(item.label)}
+                  onMouseLeave={() => setOpenMenu(null)}
+                  onFocusCapture={() => setOpenMenu(item.label)}
                   onBlurCapture={(event) => {
                     if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-                      setAboutMenuOpen(false);
+                      setOpenMenu(null);
                     }
                   }}
                   onKeyDown={(event) => {
                     if (event.key === "Escape") {
-                      setAboutMenuOpen(false);
+                      setOpenMenu(null);
                       event.currentTarget.querySelector("button")?.focus();
                     }
                   }}
                 >
                   <button
                     type="button"
-                    aria-expanded={aboutMenuOpen}
-                    aria-controls="about-submenu"
-                    onClick={() => setAboutMenuOpen((open) => !open)}
-                    className={`flex items-center gap-1 rounded-md px-2 py-2 font-body text-xs font-medium transition-all hover:bg-brick hover:font-bold hover:text-paper xl:px-3 xl:text-sm ${
-                      aboutMenuOpen ? "bg-brick font-bold text-paper" : "text-ink-soft"
+                    aria-expanded={openMenu === item.label}
+                    aria-controls={`submenu-${item.href.slice(1)}`}
+                    onClick={() => setOpenMenu((open) => (open === item.label ? null : item.label))}
+                    className={`flex items-center gap-1 rounded-md px-3 py-2.5 font-body text-sm font-medium transition-all hover:bg-brick hover:font-bold hover:text-paper xl:px-4 xl:text-base ${
+                      openMenu === item.label ? "bg-brick font-bold text-paper" : "text-ink-soft"
                     }`}
                   >
                     {item.label}
                     <ChevronDown
                       aria-hidden="true"
-                      className={`size-3.5 transition-transform duration-300 ${aboutMenuOpen ? "rotate-180" : ""}`}
+                      className={`size-3.5 transition-transform duration-300 ${openMenu === item.label ? "rotate-180" : ""}`}
                     />
                   </button>
                   <div
-                    id="about-submenu"
+                    id={`submenu-${item.href.slice(1)}`}
                     role="menu"
-                    aria-hidden={!aboutMenuOpen}
+                    aria-hidden={openMenu !== item.label}
                     className={`absolute left-1/2 top-full z-50 w-72 -translate-x-1/2 pt-2 transition-all duration-300 ease-out ${
-                      aboutMenuOpen
+                      openMenu === item.label
                         ? "pointer-events-auto translate-y-0 scale-100 opacity-100"
                         : "pointer-events-none translate-y-2 scale-[0.98] opacity-0"
                     }`}
                   >
                     <div className="overflow-hidden rounded-xl bg-paper p-2 shadow-xl ring-1 ring-line">
-                      {aboutSubmenuItems.map((subitem) => (
+                      {submenus[item.label]!.map((subitem) => (
                         <a
                           key={subitem.label}
                           role="menuitem"
-                          tabIndex={aboutMenuOpen ? 0 : -1}
+                          tabIndex={openMenu === item.label ? 0 : -1}
                           href={subitem.href}
-                          onClick={() => setAboutMenuOpen(false)}
+                          onClick={() => setOpenMenu(null)}
                           className="block rounded-lg px-4 py-3 font-body text-sm font-medium text-ink transition-all hover:bg-brick hover:font-semibold hover:text-paper"
                         >
                           {subitem.label}
@@ -271,7 +294,7 @@ function Index() {
                 <a
                   key={item.label}
                   href={item.href}
-                  className="rounded-md px-2 py-2 font-body text-xs font-medium text-ink-soft transition-all hover:bg-brick hover:font-bold hover:text-paper xl:px-3 xl:text-sm"
+                  className="rounded-md px-3 py-2.5 font-body text-sm font-medium text-ink-soft transition-all hover:bg-brick hover:font-bold hover:text-paper xl:px-4 xl:text-base"
                 >
                   {item.label}
                 </a>
@@ -279,7 +302,7 @@ function Index() {
             )}
           </div>
 
-          <div className="hidden shrink-0 items-center gap-1 lg:flex" aria-label="Plataformas">
+          <div className="hidden shrink-0 items-center gap-0 lg:flex" aria-label="Plataformas">
             <HeaderLogos />
           </div>
 
@@ -300,39 +323,39 @@ function Index() {
             <div id="mobile-menu" className="col-span-2 border-t border-line pt-3 lg:hidden">
               <div className="grid gap-1">
                 {menuItems.map((item) =>
-                  item.label === "Quiénes somos" ? (
+                  submenus[item.label] ? (
                     <div key={item.label}>
                       <button
                         type="button"
-                        aria-expanded={mobileAboutOpen}
-                        aria-controls="mobile-about-submenu"
-                        onClick={() => setMobileAboutOpen((open) => !open)}
+                        aria-expanded={mobileOpenMenu === item.label}
+                        aria-controls={`mobile-submenu-${item.href.slice(1)}`}
+                        onClick={() => setMobileOpenMenu((open) => (open === item.label ? null : item.label))}
                         className={`flex w-full items-center justify-between rounded-md px-4 py-3 text-left font-body text-sm font-medium transition-colors hover:bg-brick hover:font-bold hover:text-paper ${
-                          mobileAboutOpen ? "bg-brick font-bold text-paper" : "text-ink"
+                          mobileOpenMenu === item.label ? "bg-brick font-bold text-paper" : "text-ink"
                         }`}
                       >
                         {item.label}
                         <ChevronDown
                           aria-hidden="true"
-                          className={`size-4 transition-transform duration-300 ${mobileAboutOpen ? "rotate-180" : ""}`}
+                          className={`size-4 transition-transform duration-300 ${mobileOpenMenu === item.label ? "rotate-180" : ""}`}
                         />
                       </button>
                       <div
-                        id="mobile-about-submenu"
-                        aria-hidden={!mobileAboutOpen}
+                        id={`mobile-submenu-${item.href.slice(1)}`}
+                        aria-hidden={mobileOpenMenu !== item.label}
                         className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
-                          mobileAboutOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                          mobileOpenMenu === item.label ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
                         }`}
                       >
                         <div className="overflow-hidden">
                           <div className="ml-4 grid gap-1 border-l border-line py-1 pl-3">
-                            {aboutSubmenuItems.map((subitem) => (
+                            {submenus[item.label]!.map((subitem) => (
                               <a
                                 key={subitem.label}
                                 href={subitem.href}
-                                tabIndex={mobileAboutOpen ? 0 : -1}
+                                tabIndex={mobileOpenMenu === item.label ? 0 : -1}
                                 onClick={() => {
-                                  setMobileAboutOpen(false);
+                                  setMobileOpenMenu(null);
                                   setMobileMenuOpen(false);
                                 }}
                                 className="rounded-md px-3 py-2.5 font-body text-sm font-medium text-ink-soft transition-colors hover:bg-brick hover:font-semibold hover:text-paper"
@@ -717,6 +740,36 @@ function Index() {
           </p>
         </div>
       </footer>
+
+      <nav
+        aria-label="Accesos rápidos"
+        className="fixed bottom-28 right-5 z-40 flex w-14 flex-col items-center gap-1 rounded-full bg-brick py-2 shadow-lg transition-transform hover:scale-105"
+      >
+        {quickLinks.map((link) => (
+          <a
+            key={link.label}
+            href={link.href}
+            aria-label={link.label}
+            title={link.label}
+            className="grid size-11 place-items-center rounded-full transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper"
+          >
+            <span
+              aria-hidden="true"
+              className="block size-7 bg-paper"
+              style={{
+                maskImage: `url(${link.src})`,
+                WebkitMaskImage: `url(${link.src})`,
+                maskPosition: "center",
+                WebkitMaskPosition: "center",
+                maskRepeat: "no-repeat",
+                WebkitMaskRepeat: "no-repeat",
+                maskSize: "contain",
+                WebkitMaskSize: "contain",
+              }}
+            />
+          </a>
+        ))}
+      </nav>
 
       <a
         href="#admisiones"
