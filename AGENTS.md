@@ -11,3 +11,4 @@
 
 - Extend dropdowns through the existing navigation submenu registry; omit destinations that have not been supplied rather than inventing routes.
 - Use the shared Radix Popover for floating contact choices so dismissal, focus management, and collision-aware placement remain consistent.
+- Keep the news carousel and formation highlights in focused school components; use Embla for looping and touch navigation, and a shared timing constant for testable autoplay.

@@ -3,9 +3,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { ChevronDown, Menu, MessageCircle, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import newsScienceImage from "../assets/news-science.jpg";
-import newsLibraryImage from "../assets/news-library.jpg";
-import newsSportsImage from "../assets/news-sports.jpg";
+import { NewsCarousel, FormationHighlights } from "@/components/school/school-highlights";
 import correoIcon from "../assets/correo-icono.png.asset.json";
 import sgcLogo from "../assets/sgc-logo.png.asset.json";
 import libroIcon from "../assets/libro-icono.png.asset.json";
@@ -180,14 +178,14 @@ function HeroSlider() {
       ))}
       <div className="absolute inset-0 bg-ink/60" />
 
-      <div className="relative z-10 h-full w-full px-5 sm:px-10 lg:px-16 flex flex-col justify-center items-start">
+      <div className="relative z-10 mx-auto h-full w-full max-w-7xl px-5 sm:px-10 lg:px-16 flex flex-col justify-center items-start">
         <p
                     className="animate-rise font-mono text-xs md:text-sm uppercase tracking-[0.3em] text-paper/80"
         >
           Bienvenidos al Emilio Valenzuela
         </p>
         <h1
-                    className="animate-rise-delay-1 mt-4 font-display text-4xl md:text-6xl lg:text-7xl leading-[1.05] tracking-tight text-paper"
+                    className="animate-rise-delay-1 mt-4 font-display text-4xl md:text-6xl lg:text-6xl xl:text-7xl leading-[1.05] tracking-normal text-paper"
         >
           Un ambiente diferente,<br />una formación humana
         </h1>
@@ -410,6 +408,8 @@ function Index() {
       </header>
 
       <HeroSlider />
+      <NewsCarousel />
+      <FormationHighlights />
 
       <main className="max-w-6xl mx-auto px-5">
         <section
@@ -476,59 +476,6 @@ function Index() {
           </div>
         </section>
 
-        <section id="areas" className="mt-16">
-          <div className="flex items-end justify-between mb-6">
-            <div>
-              <p className="font-mono text-xs uppercase tracking-[0.25em] text-brick">
-                (a) Formación
-              </p>
-
-              <h2 className="font-display text-4xl tracking-tight mt-2">
-                Áreas académicas
-              </h2>
-            </div>
-            <a
-              href="#areas"
-              className="font-body text-sm font-semibold text-ink-soft hover:text-brick"
-            >
-              Ver todas
-            </a>
-          </div>
-          <div className="grid md:grid-cols-3 gap-4">
-            <article className="group bg-paper ring-1 ring-line rounded-xl p-6 hover:ring-brick/40 transition-all hover:-translate-y-0.5">
-              <span className="inline-grid size-11 place-items-center bg-brick-soft text-brick font-display text-xl rounded-lg">
-                C
-              </span>
-              <h3 className="font-body font-bold text-lg mt-4">Ciencias</h3>
-              <p className="font-body text-sm text-ink-soft mt-2 text-pretty">
-                Laboratorios abiertos y aprendizaje por pregunta, desde la
-                observación hasta el método.
-              </p>
-            </article>
-            <article className="group bg-paper ring-1 ring-line rounded-xl p-6 hover:ring-brick/40 transition-all hover:-translate-y-0.5">
-              <span className="inline-grid size-11 place-items-center bg-brick-soft text-brick font-display text-xl rounded-lg">
-                L
-              </span>
-              <h3 className="font-body font-bold text-lg mt-4">Lenguas</h3>
-              <p className="font-body text-sm text-ink-soft mt-2 text-pretty">
-                Trilingüismo real con clubes de lectura, teatro y conversación en
-                tres idiomas.
-              </p>
-            </article>
-            <article className="group bg-paper ring-1 ring-line rounded-xl p-6 hover:ring-brick/40 transition-all hover:-translate-y-0.5">
-              <span className="inline-grid size-11 place-items-center bg-brick-soft text-brick font-display text-xl rounded-lg">
-                A
-              </span>
-              <h3 className="font-body font-bold text-lg mt-4">Artes</h3>
-              <p className="font-body text-sm text-ink-soft mt-2 text-pretty">
-                Atelier de música, pintura y cerámica con exposición abierta
-                cada semestre.
-              </p>
-            </article>
-          </div>
-        </section>
-
-
         <section id="profesores" className="mt-16">
           <p className="font-mono text-xs uppercase tracking-[0.25em] text-brick">
             (c) Profesores
@@ -547,75 +494,6 @@ function Index() {
                 <p className="font-body text-sm text-ink-soft mt-2 text-pretty">{t.d}</p>
               </article>
             ))}
-          </div>
-        </section>
-
-        <section id="noticias" className="mt-16">
-          <div className="flex items-end justify-between mb-6">
-            <div>
-              <p className="font-mono text-xs uppercase tracking-[0.25em] text-brick">
-                (b) Atrio
-              </p>
-              <h2 className="font-display text-4xl tracking-tight mt-2">
-                Noticias y actualizaciones
-              </h2>
-            </div>
-            <a
-              href="#noticias"
-              className="font-body text-sm font-semibold text-ink-soft hover:text-brick"
-            >
-              Boletín completo
-            </a>
-          </div>
-          <div className="grid md:grid-cols-3 gap-4">
-            <article className="group bg-paper ring-1 ring-line rounded-xl overflow-hidden hover:ring-brick/40 transition-all">
-              <img
-                src={newsScienceImage}
-                alt="Estudiantes en la feria de ciencias presentando proyectos en un salón iluminado"
-                width={1024}
-                height={640}
-                loading="lazy"
-                className="w-full aspect-[16/10] object-cover"
-              />
-              <p className="font-mono text-[11px] uppercase tracking-widest text-ink-soft p-4 pb-0">
-                12 May · Eventos
-              </p>
-              <h3 className="font-body font-bold text-lg p-4 pt-2 group-hover:text-brick transition-colors">
-                Feria de ciencias 2024 abre sus puertas
-              </h3>
-            </article>
-            <article className="group bg-paper ring-1 ring-line rounded-xl overflow-hidden hover:ring-brick/40 transition-all">
-              <img
-                src={newsLibraryImage}
-                alt="Estudiantes leyendo juntos en la biblioteca de madera del colegio"
-                width={1024}
-                height={640}
-                loading="lazy"
-                className="w-full aspect-[16/10] object-cover"
-              />
-              <p className="font-mono text-[11px] uppercase tracking-widest text-ink-soft p-4 pb-0">
-                03 May · Comunidad
-              </p>
-              <h3 className="font-body font-bold text-lg p-4 pt-2 group-hover:text-brick transition-colors">
-                Nueva biblioteca central inaugurada
-              </h3>
-            </article>
-            <article className="group bg-paper ring-1 ring-line rounded-xl overflow-hidden hover:ring-brick/40 transition-all">
-              <img
-                src={newsSportsImage}
-                alt="Partido de fútbol juvenil en campo verde bajo el sol"
-                width={1024}
-                height={640}
-                loading="lazy"
-                className="w-full aspect-[16/10] object-cover"
-              />
-              <p className="font-mono text-[11px] uppercase tracking-widest text-ink-soft p-4 pb-0">
-                28 Abr · Deporte
-              </p>
-              <h3 className="font-body font-bold text-lg p-4 pt-2 group-hover:text-brick transition-colors">
-                Equipo de fútbol, campeón regional
-              </h3>
-            </article>
           </div>
         </section>
 

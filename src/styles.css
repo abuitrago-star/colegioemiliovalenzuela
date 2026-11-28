@@ -57,6 +57,7 @@
   --color-line: var(--line);
   --color-glass: var(--glass);
   --color-navigation: var(--navigation);
+  --color-highlight: var(--highlight);
 
   --font-sans: var(--font-body-name), ui-sans-serif, system-ui, sans-serif;
   --font-body: var(--font-body-name), ui-sans-serif, system-ui, sans-serif;
@@ -121,6 +122,29 @@
   --line: oklch(28% 0.02 245 / 0.12);
   --glass: oklch(99% 0.005 250 / 0.55);
   --navigation: #363742;
+  --highlight: oklch(86% 0.17 88);
+  --news-background: oklch(100% 0 0);
+  --shadow-formation: 0 8px 28px oklch(58% 0.19 28 / 0.35);
+  --extracurricular-overlay: linear-gradient(90deg, var(--navigation) 20%, oklch(32% 0.018 275 / 0.92) 40%, oklch(32% 0.018 275 / 0.15) 100%);
+  --shine: linear-gradient(105deg, transparent 20%, oklch(100% 0 0 / 0.12) 50%, transparent 80%);
+}
+
+.news-section { background: var(--news-background); scroll-margin-top: 120px; }
+#areas { scroll-margin-top: 120px; }
+.news-piece { transform: scale(0.84); opacity: 0.6; transition: transform 700ms ease, opacity 700ms ease; }
+.news-piece.is-selected { transform: scale(1); opacity: 1; }
+.formation-card { transition: transform 350ms ease, box-shadow 350ms ease; }
+.formation-card:hover, .formation-card:focus-within { transform: translateY(-6px); box-shadow: var(--shadow-formation); }
+.extracurricular-shade { background: var(--extracurricular-overlay); }
+.extracurricular-band::after { content: ""; position: absolute; z-index: 11; inset: 0; width: 40%; background: var(--shine); pointer-events: none; animation: extracurricular-shine 8s ease-in-out infinite; }
+@keyframes extracurricular-shine { 0%, 20% { transform: translateX(-150%); } 75%, 100% { transform: translateX(350%); } }
+@media (max-width: 767px) {
+  .extracurricular-shade { background: oklch(32% 0.018 275 / 0.85); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .news-piece, .formation-card, .formation-card img { transition: none; }
+  .formation-card:hover, .formation-card:focus-within { transform: none; }
+  .extracurricular-band::after, .animate-slow-zoom, .animate-rise, .animate-rise-delay-1, .animate-rise-delay-2 { animation: none; }
 }
 
 @layer base {

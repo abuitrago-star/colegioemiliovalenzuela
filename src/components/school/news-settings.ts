@@ -1,0 +1,1 @@
+export const NEWS_AUTOPLAY_MS = 7000;
