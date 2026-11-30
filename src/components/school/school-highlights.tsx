@@ -1,9 +1,14 @@
+import type React from "react";
 import { useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
-import { ArrowLeft, ArrowRight, Cross, Globe2, GraduationCap, Users } from "lucide-react";
+import { ArrowLeft, ArrowRight, Globe2, GraduationCap, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import lineAsset from "@/assets/linea-degrade.png.asset.json";
+import patternAsset from "@/assets/patron-fcev.png.asset.json";
+
+function LatinCross(props: React.SVGProps<SVGSVGElement>) {
+  return <svg viewBox="0 0 24 24" fill="currentColor" {...props}><rect x="10" y="2" width="4" height="20" rx="0.6" /><rect x="5" y="7" width="14" height="4" rx="0.6" /></svg>;
+}
 import scienceImage from "@/assets/news-science.jpg";
 import libraryImage from "@/assets/news-library.jpg";
 import sportsImage from "@/assets/news-sports.jpg";
@@ -44,10 +49,9 @@ export function NewsCarousel() {
     <section id="noticias" className="news-section py-12 md:py-16" aria-labelledby="news-title">
       <div className="mx-auto max-w-7xl px-5 text-center">
         <h2 id="news-title" className="font-display text-3xl font-bold text-navigation md:text-4xl">NOTICIAS Y EVENTOS</h2>
-        <img src={lineAsset.url} alt="" className="mx-auto mt-3 h-auto w-60 max-w-full" />
       </div>
       <div
-        className="relative mx-auto mt-6 max-w-7xl md:mt-8"
+        className="news-carousel relative mx-auto mt-6 max-w-[1600px] md:mt-8"
         onMouseEnter={() => setInteracting(true)}
         onMouseLeave={() => setInteracting(false)}
         onFocusCapture={() => setInteracting(true)}
@@ -58,10 +62,10 @@ export function NewsCarousel() {
         <div ref={viewportRef} className="overflow-hidden py-6">
           <div className="flex touch-pan-y">
             {news.map((item, index) => (
-              <div key={item.title} className="news-slide min-w-0 shrink-0 grow-0 basis-[84%] px-2 md:basis-[58%] md:px-3">
+              <div key={item.title} className="news-slide min-w-0 shrink-0 grow-0 basis-[86%] px-2 md:basis-[66%] md:px-3">
                 <article className={`news-piece ${selected === index ? "is-selected" : ""}`} aria-label={item.title}>
                   <div className="relative overflow-hidden rounded-lg bg-navigation">
-                    <img src={item.image} alt={item.alt} loading="lazy" className="aspect-[4/3] w-full object-cover transition-transform duration-700 md:aspect-[16/11]" />
+                    <img src={item.image} alt={item.alt} loading="lazy" className="aspect-video w-full object-cover transition-transform duration-700" />
                     <div className="news-card-shade absolute inset-0" />
                     <div className={`absolute inset-x-0 bottom-0 flex flex-col items-start p-5 text-left transition-opacity duration-500 md:p-7 ${selected === index ? "opacity-100" : "opacity-0"}`}>
                       <span className="rounded bg-paper px-3 py-1 text-xs font-semibold text-brick">{item.category}</span>
@@ -97,17 +101,16 @@ const institutionalPillars = [
   { title: "MÁS DE 60 AÑOS", tag: "Trayectoria", description: "Formando generaciones", icon: GraduationCap },
   { title: "GRUPOS PEQUEÑOS", tag: "Cercanía", description: "Máximo 20 estudiantes por salón", icon: Users },
   { title: "BILINGÜE INTERNACIONAL", tag: "5 idiomas", description: "", icon: Globe2, languages: ["Inglés", "Francés", "Italiano", "Portugués", "Alemán"] },
-  { title: "CATÓLICO", tag: "Identidad", description: "Formación integral en valores y fe", icon: Cross },
+  { title: "CATÓLICO", tag: "Identidad", description: "Formación integral en valores y fe", icon: LatinCross },
 ];
 
 export function FormationHighlights() {
   return (
-    <section id="areas" aria-label="Secciones y formación extracurricular" className="bg-panel pt-10 md:pt-14">
+    <section id="areas" aria-label="Secciones y formación extracurricular" className="pt-10 md:pt-14" style={{ backgroundImage: `url(${patternAsset.url})`, backgroundSize: "cover", backgroundPosition: "center" }}>
       <div className="mx-auto max-w-7xl px-5 text-center">
         <h2 className="font-display text-3xl font-bold text-navigation md:text-4xl">SECCIONES</h2>
-        <img src={lineAsset.url} alt="" className="mx-auto mt-3 h-auto w-60 max-w-full" />
       </div>
-      <div className="mx-auto grid max-w-6xl gap-6 px-5 pb-10 pt-8 md:grid-cols-3 md:pb-14">
+      <div className="mx-auto grid max-w-6xl gap-6 px-5 pb-16 pt-8 md:grid-cols-3 md:pb-20">
         {levels.map((level) => (
           <article key={level.title} className="formation-card group overflow-hidden rounded-lg bg-navigation text-paper">
             <div className="overflow-hidden"><img src={level.image} alt={level.alt} loading="lazy" className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-105" /></div>
@@ -124,10 +127,10 @@ export function FormationHighlights() {
           <Button asChild className="mt-6 bg-highlight text-navigation hover:bg-brick hover:text-paper"><a href="#admisiones">Conoce más<ArrowRight aria-hidden="true" /></a></Button>
         </div>
       </div>
-      <div className="bg-brick px-5 py-12 sm:py-14" aria-label="Nuestros pilares institucionales">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="bg-brick px-5 pb-14 pt-16 sm:pb-16 sm:pt-20" aria-label="Nuestros pilares institucionales">
+        <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {institutionalPillars.map((pillar) => (
-            <article key={pillar.title} className="institutional-card group relative flex h-[164px] select-none flex-col justify-between overflow-hidden rounded-2xl border-2 border-highlight bg-paper px-5 py-4">
+            <article key={pillar.title} className="institutional-card group relative flex h-[150px] select-none flex-col justify-between overflow-hidden rounded-2xl border-2 border-highlight bg-paper px-5 py-4">
               <div className="absolute left-6 top-0 h-1.5 w-12 rounded-b-sm bg-highlight transition-colors duration-200 group-hover:bg-brick" />
               <div className="institutional-corner" />
               <div className="relative z-10 flex items-center justify-between">
@@ -140,8 +143,8 @@ export function FormationHighlights() {
                 <h3 className="font-display text-[15px] font-extrabold uppercase leading-snug tracking-tight text-navigation">{pillar.title}</h3>
                 <div className="my-1.5 flex items-center gap-1.5" aria-hidden="true"><span className="h-[2.5px] w-6 rounded-full bg-highlight" /><span className="size-1.5 rounded-full bg-brick" /><span className="h-px flex-1 bg-line" /></div>
                 {pillar.languages ? (
-                  <div className="flex flex-wrap items-center gap-1" title="Inglés, francés, italiano, portugués y alemán">
-                    {pillar.languages.map((language) => <span key={language} className="rounded-md border border-highlight/60 bg-highlight/15 px-1.5 py-0.5 text-[10px] font-semibold leading-none text-navigation">{language}</span>)}
+                  <div className="flex flex-nowrap items-center gap-1" title="Inglés, francés, italiano, portugués y alemán">
+                    {pillar.languages.map((language) => <span key={language} className="rounded-md border border-highlight/60 bg-highlight/15 px-1 py-0.5 text-[9.5px] font-semibold leading-none text-navigation">{language}</span>)}
                   </div>
                 ) : <p className="text-[13px] font-medium leading-snug text-ink-soft">{pillar.description}</p>}
               </div>
