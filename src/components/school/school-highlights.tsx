@@ -106,11 +106,12 @@ const institutionalPillars = [
 
 export function FormationHighlights() {
   return (
-    <section id="areas" aria-label="Secciones y formación extracurricular" className="pt-10 md:pt-14" style={{ backgroundImage: `url(${patternAsset.url})`, backgroundSize: "cover", backgroundPosition: "center" }}>
-      <div className="mx-auto max-w-7xl px-5 text-center">
+    <section id="areas" aria-label="Secciones y formación extracurricular" className="relative pt-10 md:pt-14">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[calc(100%-0px)] opacity-[0.03]" style={{ backgroundImage: `url(${patternAsset.url})`, backgroundSize: "cover", backgroundPosition: "center" }} />
+      <div className="relative mx-auto max-w-7xl px-5 text-center">
         <h2 className="font-display text-3xl font-bold text-navigation md:text-4xl">SECCIONES</h2>
       </div>
-      <div className="mx-auto grid max-w-6xl gap-6 px-5 pb-16 pt-8 md:grid-cols-3 md:pb-20">
+      <div className="relative mx-auto grid max-w-6xl gap-6 px-5 pb-16 pt-8 md:grid-cols-3 md:pb-20">
         {levels.map((level) => (
           <article key={level.title} className="formation-card group overflow-hidden rounded-lg bg-navigation text-paper">
             <div className="overflow-hidden"><img src={level.image} alt={level.alt} loading="lazy" className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-105" /></div>
@@ -127,7 +128,7 @@ export function FormationHighlights() {
           <Button asChild className="mt-6 bg-highlight text-navigation hover:bg-brick hover:text-paper"><a href="#admisiones">Conoce más<ArrowRight aria-hidden="true" /></a></Button>
         </div>
       </div>
-      <div className="bg-brick px-5 pb-14 pt-16 sm:pb-16 sm:pt-20" aria-label="Nuestros pilares institucionales">
+      <div className="relative mt-12 bg-brick px-5 pb-14 md:mt-16 pt-16 sm:pb-16 sm:pt-20" aria-label="Nuestros pilares institucionales">
         <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {institutionalPillars.map((pillar) => (
             <article key={pillar.title} className="institutional-card group relative flex h-[150px] select-none flex-col justify-between overflow-hidden rounded-2xl border-2 border-highlight bg-paper px-5 py-4">

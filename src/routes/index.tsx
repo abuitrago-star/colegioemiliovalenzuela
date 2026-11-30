@@ -4,6 +4,7 @@ import { ChevronDown, Menu, MessageCircle, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { NewsCarousel, FormationHighlights } from "@/components/school/school-highlights";
+import { InstitutionalSections } from "@/components/school/institutional-sections";
 import correoIcon from "../assets/correo-icono.png.asset.json";
 import sgcLogo from "../assets/sgc-logo.png.asset.json";
 import libroIcon from "../assets/libro-icono.png.asset.json";
@@ -411,128 +412,9 @@ function Index() {
       <NewsCarousel />
       <FormationHighlights />
 
-      <main className="max-w-6xl mx-auto px-5">
-        <section
-          id="estudiantes"
-          className="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-3"
-          aria-label="Estadísticas"
-        >
-          <div className="animate-rise-delay-1 bg-paper ring-1 ring-line rounded-xl p-5">
-            <p className="font-display text-4xl text-brick">Calendario A</p>
-            <p className="font-mono text-[11px] uppercase tracking-widest text-ink-soft mt-1">
-              ENERO - DICIEMBRE
-            </p>
-          </div>
-          <div className="animate-rise-delay-1 [animation-delay:80ms] bg-paper ring-1 ring-line rounded-xl p-5">
-            <p className="font-display text-4xl text-brick">Mixto Coeducación</p>
-            <p className="font-mono text-[11px] uppercase tracking-widest text-ink-soft mt-1">
-              CURSOS DIFERENCIADOS POR GÉNERO
-            </p>
-          </div>
-          <div className="animate-rise-delay-1 [animation-delay:160ms] bg-paper ring-1 ring-line rounded-xl p-5">
-            <p className="font-display text-4xl text-brick">Multilingüe</p>
-            <p className="font-mono text-[11px] uppercase tracking-widest text-ink-soft mt-1">
-              INGLÈS - FRANCÈS - ALEMÁN - PORTUGUÈS - ITALIANO
-            </p>
-          </div>
-        </section>
+      <InstitutionalSections />
 
-        <section id="quienes-somos" className="mt-16 grid md:grid-cols-2 gap-8 items-start">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-[0.25em] text-brick">
-              (a) Quiénes somos
-            </p>
-            <h2 className="font-display text-4xl tracking-tight mt-2">
-              Un ambiente diferente, una formación humana
-            </h2>
-          </div>
-          <p className="font-body text-ink-soft text-pretty">
-            Somos la Fundación Colegio Emilio Valenzuela: una comunidad donde
-            cada estudiante encuentra un lugar seguro para crecer, preguntar y
-            descubrir su propio camino, del preescolar a la secundaria.
-          </p>
-        </section>
-
-        <section id="plataformas" className="mt-16">
-          <p className="font-mono text-xs uppercase tracking-[0.25em] text-brick">
-            (b) Plataformas
-          </p>
-          <h2 className="font-display text-4xl tracking-tight mt-2 mb-6">
-            Accesos para familias y estudiantes
-          </h2>
-          <div className="grid md:grid-cols-3 gap-4">
-            {["Portal académico", "Aula virtual", "Pagos en línea"].map((p) => (
-              <a
-                key={p}
-                href="#plataformas"
-                className="bg-paper ring-1 ring-line rounded-xl p-6 hover:ring-brick/40 transition-all hover:-translate-y-0.5 block"
-              >
-                <h3 className="font-body font-bold text-lg">{p}</h3>
-                <p className="font-body text-sm text-ink-soft mt-2">
-                  Ingresa con tu usuario institucional.
-                </p>
-              </a>
-            ))}
-          </div>
-        </section>
-
-        <section id="profesores" className="mt-16">
-          <p className="font-mono text-xs uppercase tracking-[0.25em] text-brick">
-            (c) Profesores
-          </p>
-          <h2 className="font-display text-4xl tracking-tight mt-2 mb-6">
-            Un equipo que acompaña
-          </h2>
-          <div className="grid md:grid-cols-3 gap-4">
-            {[
-              { n: "Dirección académica", d: "Coordina el plan de estudios y el seguimiento de cada curso." },
-              { n: "Docentes titulares", d: "Acompañan el día a día del aula y la formación humana." },
-              { n: "Orientación escolar", d: "Apoyo emocional y vocacional para estudiantes y familias." },
-            ].map((t) => (
-              <article key={t.n} className="bg-paper ring-1 ring-line rounded-xl p-6">
-                <h3 className="font-body font-bold text-lg">{t.n}</h3>
-                <p className="font-body text-sm text-ink-soft mt-2 text-pretty">{t.d}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section
-          id="admisiones"
-          className="mt-16 relative overflow-hidden rounded-2xl bg-ink text-paper ring-1 ring-black/5 hero-glass"
-        >
-          <div className="relative z-10 grid md:grid-cols-[1fr_auto] gap-6 p-8 md:p-12 items-center">
-            <div>
-              <p className="font-mono text-xs uppercase tracking-[0.25em] text-brick mb-3">
-                (c) Admisiones 2025
-              </p>
-              <h2 className="font-display text-4xl md:text-5xl tracking-tight text-balance">
-                ¿Listo para abrir la puerta?
-              </h2>
-              <p className="mt-4 max-w-[40ch] font-body text-paper/70 text-pretty">
-                Agenda tu visita guiada por el campus y conoce a estudiantes,
-                docentes y familias de la comunidad.
-              </p>
-            </div>
-            <div className="flex flex-col sm:flex-row gap-3">
-              <a
-                href="#admisiones"
-                className="inline-flex items-center gap-2 bg-brick text-paper font-semibold px-5 py-3 rounded-md hover:bg-paper hover:text-ink transition-colors"
-              >
-                Agendar visita
-              </a>
-              <a
-                href="#admisiones"
-                className="inline-flex items-center gap-2 bg-glass text-paper font-semibold px-5 py-3 rounded-md ring-1 ring-paper/20 hover:bg-paper/10 transition-colors"
-              >
-                Solicitar folleto
-              </a>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      <footer className="mt-16 bg-brick text-paper">
+      <footer className="bg-brick text-paper">
         <div className="max-w-6xl mx-auto px-5 py-12">
           <div className="grid gap-10 md:grid-cols-3 text-sm">
             <div className="text-center md:text-left">
