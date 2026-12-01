@@ -234,3 +234,16 @@
     pointer-events: none;
   }
 }
+
+/* Admisiones: tarjetas giratorias */
+.flip-card { position: relative; aspect-ratio: 1 / 1; perspective: 1000px; }
+.flip-card-inner { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 0.65s cubic-bezier(0.4, 0.2, 0.2, 1); }
+@media (hover: hover) { .flip-card:hover .flip-card-inner { transform: rotateY(180deg); } }
+.flip-card.is-flipped .flip-card-inner { transform: rotateY(180deg); }
+.flip-face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 1.25rem; overflow: hidden; }
+.flip-back { transform: rotateY(180deg); }
+.admissions-shade { background: linear-gradient(to top, rgb(42 44 50) 0%, rgb(42 44 50 / 0.72) 32%, rgb(42 44 50 / 0) 68%); }
+.btn-shine { position: relative; overflow: hidden; }
+.btn-shine::after { content: ""; position: absolute; top: -50%; left: -60%; width: 20%; height: 200%; background: rgb(255 255 255 / 0.4); transform: rotate(25deg); transition: left 0.6s ease; }
+.btn-shine:hover::after { left: 130%; }
+@media (prefers-reduced-motion: reduce) { .flip-card-inner { transition: none; } }
