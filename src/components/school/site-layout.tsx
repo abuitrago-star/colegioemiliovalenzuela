@@ -3,21 +3,21 @@ import { useState, type ReactNode } from "react";
 import { ChevronDown, Menu, MessageCircle, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import correoIcon from "../assets/correo-icono.png.asset.json";
-import sgcLogo from "../assets/sgc-logo.png.asset.json";
-import libroIcon from "../assets/libro-icono.png.asset.json";
-import cronogramaIcon from "../assets/cronograma-icono.png.asset.json";
-import comedorIcon from "../assets/comedor-icono.png.asset.json";
-import pqrsIcon from "../assets/pqrs-icono.png.asset.json";
-import logoEmilio from "../assets/logo-emilio.png.asset.json";
-import instagramIcon from "../assets/social/instagram.png.asset.json";
-import youtubeIcon from "../assets/social/youtube.png.asset.json";
-import facebookIcon from "../assets/social/facebook.png.asset.json";
-import linkedinIcon from "../assets/social/linkedin.png.asset.json";
-import tiktokIcon from "../assets/social/tiktok.png.asset.json";
-import phidiasIcon from "../assets/social/phidias.png.asset.json";
-import phidiasLogo from "../assets/logo-phidias.png.asset.json";
-import pseLogo from "../assets/logo-pse-blanco.png.asset.json";
+import correoIcon from "@/assets/correo-icono.png.asset.json";
+import sgcLogo from "@/assets/sgc-logo.png.asset.json";
+import libroIcon from "@/assets/libro-icono.png.asset.json";
+import cronogramaIcon from "@/assets/cronograma-icono.png.asset.json";
+import comedorIcon from "@/assets/comedor-icono.png.asset.json";
+import pqrsIcon from "@/assets/pqrs-icono.png.asset.json";
+import logoEmilio from "@/assets/logo-emilio.png.asset.json";
+import instagramIcon from "@/assets/social/instagram.png.asset.json";
+import youtubeIcon from "@/assets/social/youtube.png.asset.json";
+import facebookIcon from "@/assets/social/facebook.png.asset.json";
+import linkedinIcon from "@/assets/social/linkedin.png.asset.json";
+import tiktokIcon from "@/assets/social/tiktok.png.asset.json";
+import phidiasIcon from "@/assets/social/phidias.png.asset.json";
+import phidiasLogo from "@/assets/logo-phidias.png.asset.json";
+import pseLogo from "@/assets/logo-pse-blanco.png.asset.json";
 
 const menuItems: { label: string; href: string }[] = [
   { label: "Quiénes somos", href: "/#quienes-somos" },

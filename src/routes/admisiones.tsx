@@ -198,14 +198,14 @@ function AdmissionsPage() {
 
       <Dialog open={tour !== null} onOpenChange={(o) => !o && setTour(null)}>
         <DialogContent className="max-w-2xl overflow-hidden rounded-2xl p-0">
-          {tour !== null && (
+          {tour !== null && tourSlides[tour] && (
             <>
               <div className="relative h-64 bg-ink sm:h-80">
-                <img src={tourSlides[tour].img} alt={tourSlides[tour].title} className="size-full object-cover" />
+                <img src={tourSlides[tour]!.img} alt={tourSlides[tour]!.title} className="size-full object-cover" />
                 <div className="absolute inset-0 flex flex-col justify-end bg-linear-to-t from-black/80 via-transparent to-black/20 p-6 text-paper">
                   <span className="mb-1 w-fit rounded bg-brick px-2.5 py-0.5 text-[11px] font-bold uppercase">Tour Virtual 360°</span>
-                  <DialogTitle className="text-xl font-bold">{tourSlides[tour].title}</DialogTitle>
-                  <DialogDescription className="mt-1 text-xs text-paper/85 sm:text-sm">{tourSlides[tour].desc}</DialogDescription>
+                  <DialogTitle className="text-xl font-bold">{tourSlides[tour]!.title}</DialogTitle>
+                  <DialogDescription className="mt-1 text-xs text-paper/85 sm:text-sm">{tourSlides[tour]!.desc}</DialogDescription>
                 </div>
               </div>
               <div className="flex flex-wrap items-center justify-between gap-2 bg-panel p-4">
