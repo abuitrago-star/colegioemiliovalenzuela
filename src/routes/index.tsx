@@ -7,6 +7,7 @@ import fachada3 from "../assets/fachada-3.jpg.asset.json";
 import fachada4 from "../assets/fachada-4.jpg.asset.json";
 import { useEffect, useState } from "react";
 import { SiteLayout } from "@/components/school/site-layout";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -76,23 +77,22 @@ function HeroSlider() {
           Bienvenidos al Emilio Valenzuela
         </p>
         <h1
-                    className="animate-rise-delay-1 mt-4 font-display text-4xl md:text-6xl lg:text-6xl xl:text-7xl leading-[1.05] tracking-normal text-paper"
+                    className="animate-rise-delay-1 mt-4 max-w-5xl font-display text-4xl font-medium md:text-5xl lg:text-6xl leading-[1.15] tracking-normal text-paper"
         >
-          Un ambiente diferente,<br />una formación humana
+          <span className="block font-medium">¡Vive una educación bilingüe,</span>
+          <span className="block font-bold">con valores y rodeado de naturaleza!</span>
         </h1>
         <div className="animate-rise-delay-2 mt-8 flex flex-wrap gap-3">
-          <Link
+          <Button asChild className="h-auto bg-brick px-5 py-3 font-semibold text-paper hover:bg-paper hover:text-ink"><Link
             to="/admisiones"
-            className="inline-flex items-center gap-2 bg-brick text-paper font-semibold px-5 py-3 rounded-md hover:bg-paper hover:text-ink transition-colors"
           >
-            Admisiones
-          </Link>
-          <a
+            Agenda tu visita
+          </Link></Button>
+          <Button asChild variant="outline" className="h-auto border-paper/30 bg-glass px-5 py-3 font-semibold text-paper hover:bg-paper/10 hover:text-paper"><a
             href="#quienes-somos"
-            className="inline-flex items-center gap-2 bg-glass ring-1 ring-paper/30 text-paper font-semibold px-5 py-3 rounded-md hover:bg-paper/10 transition-colors"
           >
-            Quiénes somos
-          </a>
+            Más información
+          </a></Button>
         </div>
       </div>
 

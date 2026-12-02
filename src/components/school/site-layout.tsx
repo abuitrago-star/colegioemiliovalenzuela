@@ -26,13 +26,6 @@ const menuItems: { label: string; href: string }[] = [
   { label: "Admisiones", href: "/admisiones" },
 ];
 
-const aboutSubmenuItems = [
-  { label: "El colegio", href: "/#quienes-somos" },
-  { label: "Servicios", href: "/#areas" },
-  { label: "PEI 2027", href: "#" },
-  { label: "Política de protección de datos", href: "#" },
-];
-
 const platformSubmenuItems = [
   { label: "Phidias", href: "#" },
   { label: "CodePay", href: "#" },
@@ -46,14 +39,9 @@ const formationSubmenuItems = [
   { label: "Preescolar" },
   { label: "Primaria" },
   { label: "Bachillerato" },
-  { label: "Cronograma institucional" },
-  { label: "Manual de convivencia" },
-  { label: "Extracurriculares" },
-  { label: "Red Papaz" },
 ];
 
 const submenus: Record<string, { label: string; href?: string }[]> = {
-  "Quiénes somos": aboutSubmenuItems,
   Plataformas: platformSubmenuItems,
   Formación: formationSubmenuItems,
 };
@@ -201,8 +189,10 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               ) : (
                 <Link
                   key={item.label}
-                  to={item.href as "/admisiones"}
+                  to={item.href === "/admisiones" ? "/admisiones" : "/"}
+                  hash={item.href === "/admisiones" ? "" : "quienes-somos"}
                   activeProps={{ className: "bg-brick font-bold !text-paper" }}
+                  activeOptions={{ exact: true, includeHash: true }}
                   className="rounded-md px-3 py-2.5 font-body text-sm font-medium text-navigation transition-all hover:bg-brick hover:font-bold hover:text-paper xl:px-4 xl:text-base"
                 >
                   {item.label}
@@ -282,7 +272,8 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                   ) : (
                     <Link
                       key={item.label}
-                      to={item.href as "/admisiones"}
+                      to={item.href === "/admisiones" ? "/admisiones" : "/"}
+                      hash={item.href === "/admisiones" ? "" : "quienes-somos"}
                       onClick={() => setMobileMenuOpen(false)}
                       className="rounded-md px-4 py-3 font-body text-sm font-medium text-navigation transition-colors hover:font-bold hover:bg-brick hover:text-paper"
                     >

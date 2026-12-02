@@ -1,12 +1,15 @@
-import { Award, Languages, Leaf, ShieldCheck } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
 import icontecAsset from "@/assets/icontec-iqnet.png.asset.json";
-import alliesAsset from "@/assets/logos-aliados.png.asset.json";
+import alliesAsset from "@/assets/aliados-actualizados.png.asset.json";
 import classroomAsset from "@/assets/estudiante-aula.jpg.asset.json";
+import greenSeal from "@/assets/sello-verde.png.asset.json";
+import francophoneLogo from "@/assets/colegio-francofono.png.asset.json";
+import bestSchoolsLogo from "@/assets/mejores-colegios.png.asset.json";
 
 const distinctions = [
-  { title: "Sello Verde de Verdad", text: "Compromiso ambiental y gestión ecológica sostenible.", icon: Leaf },
-  { title: "Colegio Francófono", text: "Excelencia en lengua francesa y apertura multicultural.", icon: Languages },
-  { title: "Los Mejores Colegios", text: "Pertenecemos al selecto grupo de instituciones líderes.", icon: Award },
+  { title: "Sello Verde de Verdad", text: "Compromiso ambiental y gestión ecológica sostenible.", image: greenSeal.url },
+  { title: "Colegio Francófono", text: "Excelencia en lengua francesa y apertura multicultural.", image: francophoneLogo.url },
+  { title: "Los Mejores Colegios", text: "Pertenecemos al selecto grupo de instituciones líderes.", image: bestSchoolsLogo.url },
 ];
 
 export function InstitutionalSections() {
@@ -40,10 +43,8 @@ export function InstitutionalSections() {
           <h2 className="mt-14 font-display text-2xl font-bold text-navigation md:text-3xl">Distinciones y Reconocimientos Institucionales</h2>
           <div className="mt-6 grid gap-5 md:grid-cols-3">
             {distinctions.map((d) => (
-              <article key={d.title} className="group flex items-start gap-4 rounded-2xl bg-card p-5 ring-1 ring-line transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-formation)] hover:ring-brick/40">
-                <div className="flex size-14 shrink-0 items-center justify-center rounded-full bg-brick-soft text-brick ring-2 ring-brick/30 transition-colors duration-300 group-hover:bg-brick group-hover:text-paper">
-                  <d.icon className="size-6" aria-hidden="true" />
-                </div>
+              <article key={d.title} className="group flex flex-col items-center gap-4 rounded-lg bg-card p-5 text-center ring-1 ring-line transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-formation)] hover:ring-brick/40">
+                <img src={d.image} alt={d.title} loading="lazy" className="h-36 w-full object-contain transition-transform duration-300 group-hover:scale-105" />
                 <div className="min-w-0">
                   <h3 className="text-base font-bold text-navigation">{d.title}</h3>
                   <p className="mt-1 text-sm leading-snug text-ink-soft">{d.text}</p>
@@ -61,13 +62,13 @@ export function InstitutionalSections() {
           <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-linear-to-l from-background to-transparent" />
           <div className="allies-track flex w-max">
             {[0, 1].map((copy) => (
-              <img key={copy} src={alliesAsset.url} alt={copy === 0 ? "Logos de aliados estratégicos: UNOi, Loqueleo, Moodle, Phidias, Creo, Insight, Cloud Labs, DELF, Study Now, Red PaPaz, Centro Colombo Americano, Alianza Francesa, Santillana, Asocoldep, Ibraco, Dante y Pleno" : ""} aria-hidden={copy === 1} className="h-20 w-auto max-w-none shrink-0 md:h-24" />
+              <img key={copy} src={alliesAsset.url} alt={copy === 0 ? "Logos de aliados estratégicos del Colegio Emilio Valenzuela" : ""} aria-hidden={copy === 1} className="h-24 w-auto max-w-none shrink-0 md:h-32" />
             ))}
           </div>
         </div>
       </section>
 
-      <section id="admisiones" className="shine-band relative scroll-mt-28 overflow-hidden bg-brick text-paper">
+      <section id="admisiones" className="shine-band relative mb-12 scroll-mt-28 overflow-hidden bg-brick text-paper md:mb-16">
         <img src={classroomAsset.url} alt="Estudiante concentrado escribiendo en el aula" loading="lazy" className="absolute inset-y-0 right-0 h-full w-full object-cover md:w-3/5" />
         <div className="cta-red-fade absolute inset-0" />
         <div className="relative z-10 mx-auto max-w-6xl px-5 py-14 md:py-16">

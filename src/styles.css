@@ -124,6 +124,7 @@
   --navigation: #363742;
   --highlight: oklch(86% 0.17 88);
   --news-background: oklch(100% 0 0);
+  --sections-pattern-opacity: 0.08;
   --news-card-shade: linear-gradient(to top, oklch(22% 0.005 250 / 0.85) 0%, oklch(22% 0.005 250 / 0.6) 30%, oklch(22% 0.005 250 / 0.25) 60%, oklch(22% 0.005 250 / 0) 100%);
   --cta-red-fade: linear-gradient(90deg, var(--brick) 0%, var(--brick) 40%, oklch(58% 0.19 28 / 0.55) 58%, oklch(58% 0.19 28 / 0) 80%);
   --institutional-inner-line: oklch(86% 0.17 88 / 0.38);
@@ -148,7 +149,7 @@
 @keyframes extracurricular-shine { 0%, 20% { transform: translateX(-150%); } 75%, 100% { transform: translateX(350%); } }
 .cta-red-fade { background: var(--cta-red-fade); }
 .allies-track { animation: allies-loop 40s linear infinite; }
-.allies-marquee:hover .allies-track { animation-play-state: paused; }
+.sections-pattern { opacity: var(--sections-pattern-opacity); }
 @keyframes allies-loop { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 @media (max-width: 767px) {
   .cta-red-fade { background: oklch(58% 0.19 28 / 0.85); }

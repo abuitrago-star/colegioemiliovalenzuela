@@ -107,7 +107,7 @@ const institutionalPillars = [
 export function FormationHighlights() {
   return (
     <section id="areas" aria-label="Secciones y formación extracurricular" className="relative pt-10 md:pt-14">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[calc(100%-0px)] opacity-[0.03]" style={{ backgroundImage: `url(${patternAsset.url})`, backgroundSize: "cover", backgroundPosition: "center" }} />
+      <div aria-hidden="true" className="sections-pattern pointer-events-none absolute inset-x-0 top-0 h-[calc(100%-0px)]" style={{ backgroundImage: `url(${patternAsset.url})`, backgroundSize: "cover", backgroundPosition: "center" }} />
       <div className="relative mx-auto max-w-7xl px-5 text-center">
         <h2 className="font-display text-3xl font-bold text-navigation md:text-4xl">SECCIONES</h2>
       </div>

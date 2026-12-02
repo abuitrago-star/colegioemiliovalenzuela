@@ -12,6 +12,8 @@ export const Route = createFileRoute("/admisiones")({
       { name: "description", content: "Conoce los cuatro pasos del proceso de admisión 2027 del Colegio Emilio Valenzuela y preinscribe a tu hijo." },
       { property: "og:title", content: "Admisiones 2027 — Colegio Emilio Valenzuela" },
       { property: "og:description", content: "Proceso de admisión 2027 paso a paso." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
 });

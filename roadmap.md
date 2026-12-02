@@ -1,4 +1,5 @@
 # Ajustes solicitados
+- [x] Simplificar Quiénes somos y Formación, actualizar el banner, el patrón, los logos y la cinta de aliados, y separar el cierre del pie de página.
 - [x] Ajustar la posición del texto del banner.
 - [x] Diseñar las tarjetas de formación y el banner extracurricular según la referencia, con destello y resplandor rojo.
 - [ ] Rediseñar el carrusel con cinco noticias, avance cada 5 segundos, textos internos y flechas laterales.
