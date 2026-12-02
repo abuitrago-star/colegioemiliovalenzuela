@@ -13,3 +13,5 @@
 - Use the shared Radix Popover for floating contact choices so dismissal, focus management, and collision-aware placement remain consistent.
 - Keep the news carousel and formation highlights in focused school components; use Embla for looping and touch navigation, and a shared timing constant for testable autoplay.
 - Keep certification, distinctions, allies marquee and closing CTA in src/components/school/institutional-sections.tsx; anchors quienes-somos, plataformas and admisiones live there because nav links target them.
+- Define shared desktop/mobile destinations in navigation-settings.ts so both menus keep the same order and typed route targets.
+- Keep institutional pillar flips in FormationHighlights with hover and button activation so touch and keyboard users can read the reverse.

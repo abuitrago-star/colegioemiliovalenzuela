@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdmisionesRouteImport } from './routes/admisiones'
+import { Route as ContactoRouteImport } from './routes/contacto'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,31 +23,40 @@ const AdmisionesRoute = AdmisionesRouteImport.update({
   path: '/admisiones',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ContactoRoute = ContactoRouteImport.update({
+  id: '/contacto',
+  path: '/contacto',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admisiones': typeof AdmisionesRoute
+  '/contacto': typeof ContactoRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admisiones': typeof AdmisionesRoute
+  '/contacto': typeof ContactoRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/admisiones': typeof AdmisionesRoute
+  '/contacto': typeof ContactoRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/admisiones'
+  fullPaths: '/' | '/admisiones' | '/contacto'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/admisiones'
-  id: '__root__' | '/' | '/admisiones'
+  to: '/' | '/admisiones' | '/contacto'
+  id: '__root__' | '/' | '/admisiones' | '/contacto'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdmisionesRoute: typeof AdmisionesRoute
+  ContactoRoute: typeof ContactoRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -65,12 +75,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdmisionesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/contacto': {
+      id: '/contacto'
+      path: '/contacto'
+      fullPath: '/contacto'
+      preLoaderRoute: typeof ContactoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdmisionesRoute: AdmisionesRoute,
+  ContactoRoute: ContactoRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

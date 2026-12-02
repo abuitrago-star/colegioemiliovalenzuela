@@ -18,13 +18,7 @@ import tiktokIcon from "@/assets/social/tiktok.png.asset.json";
 import phidiasIcon from "@/assets/social/phidias.png.asset.json";
 import phidiasLogo from "@/assets/logo-phidias.png.asset.json";
 import pseLogo from "@/assets/logo-pse-blanco.png.asset.json";
-
-const menuItems: { label: string; href: string }[] = [
-  { label: "Quiénes somos", href: "/#quienes-somos" },
-  { label: "Plataformas", href: "/#plataformas" },
-  { label: "Formación", href: "/#areas" },
-  { label: "Admisiones", href: "/admisiones" },
-];
+import { menuItems } from "./navigation-settings";
 
 const platformSubmenuItems = [
   { label: "Phidias", href: "#" },
@@ -189,8 +183,8 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               ) : (
                 <Link
                   key={item.label}
-                  to={item.href === "/admisiones" ? "/admisiones" : "/"}
-                  hash={item.href === "/admisiones" ? "" : "quienes-somos"}
+                  to={item.to}
+                  hash={item.hash}
                   activeProps={{ className: "bg-brick font-bold !text-paper" }}
                   activeOptions={{ exact: true, includeHash: true }}
                   className="rounded-md px-3 py-2.5 font-body text-sm font-medium text-navigation transition-all hover:bg-brick hover:font-bold hover:text-paper xl:px-4 xl:text-base"
@@ -272,8 +266,8 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                   ) : (
                     <Link
                       key={item.label}
-                      to={item.href === "/admisiones" ? "/admisiones" : "/"}
-                      hash={item.href === "/admisiones" ? "" : "quienes-somos"}
+                      to={item.to}
+                      hash={item.hash}
                       onClick={() => setMobileMenuOpen(false)}
                       className="rounded-md px-4 py-3 font-body text-sm font-medium text-navigation transition-colors hover:font-bold hover:bg-brick hover:text-paper"
                     >

@@ -4,7 +4,8 @@ import useEmblaCarousel from "embla-carousel-react";
 import { ArrowLeft, ArrowRight, Globe2, GraduationCap, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import patternAsset from "@/assets/patron-fcev.png.asset.json";
+import patternAsset from "@/assets/patron-secciones.png.asset.json";
+import classroomAsset from "@/assets/estudiante-aula.jpg.asset.json";
 
 function LatinCross(props: React.SVGProps<SVGSVGElement>) {
   return <svg viewBox="0 0 24 24" fill="currentColor" {...props}><rect x="10" y="2" width="4" height="20" rx="0.6" /><rect x="5" y="7" width="14" height="4" rx="0.6" /></svg>;
@@ -98,16 +99,18 @@ const levels = [
 ];
 
 const institutionalPillars = [
-  { title: "MÁS DE 60 AÑOS", tag: "Trayectoria", description: "Formando generaciones", icon: GraduationCap },
-  { title: "GRUPOS PEQUEÑOS", tag: "Cercanía", description: "Máximo 20 estudiantes por salón", icon: Users },
-  { title: "BILINGÜE INTERNACIONAL", tag: "5 idiomas", description: "", icon: Globe2, languages: ["Inglés", "Francés", "Italiano", "Portugués", "Alemán"] },
-  { title: "CATÓLICO", tag: "Identidad", description: "Formación integral en valores y fe", icon: LatinCross },
+  { title: "MÁS DE 60 AÑOS", tag: "Trayectoria", description: "Formando generaciones", icon: GraduationCap, image: gardenImage.url, detail: "Una trayectoria dedicada a la educación y a la formación humana de generaciones de estudiantes." },
+  { title: "GRUPOS PEQUEÑOS", tag: "Cercanía", description: "Máximo 20 estudiantes por salón", icon: Users, image: classroomAsset.url, detail: "Grupos pequeños que favorecen la cercanía, la participación y el acompañamiento durante el aprendizaje." },
+  { title: "BILINGÜE INTERNACIONAL", tag: "5 idiomas", description: "", icon: Globe2, languages: ["Inglés", "Francés", "Italiano", "Portugués", "Alemán"], image: libraryEntranceImage.url, detail: "Inglés, francés, italiano, portugués y alemán: idiomas que abren puertas al encuentro con otras culturas." },
+  { title: "CATÓLICO", tag: "Identidad", description: "Formación integral en valores y fe", icon: LatinCross, image: preschoolImage.url, detail: "Una formación humana inspirada en la fe católica, el respeto y los valores para vivir en comunidad." },
 ];
 
 export function FormationHighlights() {
+  const [flippedPillar, setFlippedPillar] = useState<string | null>(null);
   return (
     <section id="areas" aria-label="Secciones y formación extracurricular" className="relative pt-10 md:pt-14">
-      <div aria-hidden="true" className="sections-pattern pointer-events-none absolute inset-x-0 top-0 h-[calc(100%-0px)]" style={{ backgroundImage: `url(${patternAsset.url})`, backgroundSize: "cover", backgroundPosition: "center" }} />
+      <div className="relative">
+      <div aria-hidden="true" className="sections-pattern pointer-events-none absolute inset-0" style={{ backgroundImage: `url(${patternAsset.url})` }} />
       <div className="relative mx-auto max-w-7xl px-5 text-center">
         <h2 className="font-display text-3xl font-bold text-navigation md:text-4xl">SECCIONES</h2>
       </div>
@@ -118,6 +121,7 @@ export function FormationHighlights() {
             <div className="p-5"><h3 className="text-xl font-bold">{level.title}</h3><p className="mt-2 min-h-20 text-sm leading-relaxed text-paper/85">{level.text}</p><Button asChild variant="link" className="h-auto px-0 text-highlight hover:text-paper"><a href="#admisiones">Conoce más<ArrowRight aria-hidden="true" /></a></Button></div>
           </article>
         ))}
+      </div>
       </div>
       <div className="extracurricular-band relative overflow-hidden bg-navigation text-paper">
         <img src={sportsImage} alt="Actividades deportivas entre estudiantes" loading="lazy" className="absolute inset-0 size-full object-cover md:left-1/3 md:w-2/3" />
@@ -131,7 +135,10 @@ export function FormationHighlights() {
       <div className="relative mt-12 bg-brick px-5 pb-14 md:mt-16 pt-16 sm:pb-16 sm:pt-20" aria-label="Nuestros pilares institucionales">
         <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {institutionalPillars.map((pillar) => (
-            <article key={pillar.title} className="institutional-card group relative flex h-[150px] select-none flex-col justify-between overflow-hidden rounded-2xl border-2 border-highlight bg-paper px-5 py-4">
+            <Button key={pillar.title} variant="ghost" aria-label={`${pillar.title}. ${pillar.detail}`} aria-pressed={flippedPillar === pillar.title} onClick={() => setFlippedPillar((current) => current === pillar.title ? null : pillar.title)} className={`pillar-flip group relative block h-[190px] w-full whitespace-normal rounded-lg p-0 text-left hover:bg-transparent ${flippedPillar === pillar.title ? "is-flipped" : ""}`}>
+            <span className="pillar-flip-inner block size-full">
+            <span aria-hidden="true" className="pillar-face relative flex size-full select-none flex-col justify-between overflow-hidden rounded-lg border-2 border-highlight bg-paper px-5 py-4">
+              <img src={pillar.image} alt="" loading="lazy" className="absolute inset-0 size-full object-cover opacity-20" />
               <div className="absolute left-6 top-0 h-1.5 w-12 rounded-b-sm bg-highlight transition-colors duration-200 group-hover:bg-brick" />
               <div className="institutional-corner" />
               <div className="relative z-10 flex items-center justify-between">
@@ -141,7 +148,7 @@ export function FormationHighlights() {
                 <span className="rounded-md border border-highlight/60 bg-highlight/15 px-2.5 py-0.5 font-display text-[10px] font-bold uppercase tracking-wider text-brick">{pillar.tag}</span>
               </div>
               <div className="relative z-10">
-                <h3 className="font-display text-[15px] font-extrabold uppercase leading-snug tracking-tight text-navigation">{pillar.title}</h3>
+                <span className="block font-display text-[15px] font-extrabold uppercase leading-snug text-navigation">{pillar.title}</span>
                 <div className="my-1.5 flex items-center gap-1.5" aria-hidden="true"><span className="h-[2.5px] w-6 rounded-full bg-highlight" /><span className="size-1.5 rounded-full bg-brick" /><span className="h-px flex-1 bg-line" /></div>
                 {pillar.languages ? (
                   <div className="flex flex-nowrap items-center gap-1" title="Inglés, francés, italiano, portugués y alemán">
@@ -149,7 +156,14 @@ export function FormationHighlights() {
                   </div>
                 ) : <p className="text-[13px] font-medium leading-snug text-ink-soft">{pillar.description}</p>}
               </div>
-            </article>
+            </span>
+            <span aria-hidden="true" className="pillar-face pillar-back absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-lg border-2 border-highlight bg-pillar-back px-5 py-4 text-center text-paper">
+              <pillar.icon className="size-7 text-highlight" />
+              <span className="text-sm font-bold text-highlight">{pillar.title}</span>
+              <span className="text-sm font-normal leading-relaxed">{pillar.detail}</span>
+            </span>
+            </span>
+            </Button>
           ))}
         </div>
       </div>

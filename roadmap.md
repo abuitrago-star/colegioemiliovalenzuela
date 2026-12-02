@@ -1,4 +1,9 @@
 # Ajustes solicitados
+- [ ] Reemplazar la cinta de aliados sin ampliarla sobre su resolución original y limitar el patrón nuevo a Secciones.
+- [ ] Añadir imágenes tenues y reversos negros informativos a las cuatro tarjetas institucionales.
+- [ ] Reordenar el menú y añadir la página Contacto conservando los accesos compartidos.
+- [ ] Añadir el banner ADMISIONES 2027 (video pendiente de entrega del usuario).
+- [ ] Verificar estos cambios en computador y celular.
 - [x] Simplificar Quiénes somos y Formación, actualizar el banner, el patrón, los logos y la cinta de aliados, y separar el cierre del pie de página.
 - [x] Ajustar la posición del texto del banner.
 - [x] Diseñar las tarjetas de formación y el banner extracurricular según la referencia, con destello y resplandor rojo.

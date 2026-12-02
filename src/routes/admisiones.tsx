@@ -3,6 +3,8 @@ import { useState, type FormEvent } from "react";
 import { Briefcase, GraduationCap, Send } from "lucide-react";
 import { SiteLayout } from "@/components/school/site-layout";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import gardenAsset from "@/assets/fachada-1.jpg.asset.json";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/admisiones")({
   component: AdmissionsPage,
@@ -62,10 +64,19 @@ function AdmissionsPage() {
   return (
     <SiteLayout>
       <main className="w-full overflow-x-hidden bg-paper">
+        <section className="relative h-[70vh] min-h-[460px] w-full overflow-hidden md:h-[75vh]" aria-label="Admisiones 2027">
+          <img src={gardenAsset.url} alt="Patio y jardines del Colegio Emilio Valenzuela" className="absolute inset-0 size-full object-cover" />
+          <div className="absolute inset-0 bg-ink/60" />
+          <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col items-start justify-center px-5 sm:px-10 lg:px-16">
+            <p className="animate-rise text-sm font-medium uppercase text-paper/85">Colegio Emilio Valenzuela</p>
+            <h1 className="animate-rise-delay-1 mt-4 font-display text-4xl font-bold leading-tight text-paper md:text-5xl lg:text-6xl">ADMISIONES 2027</h1>
+            <Button onClick={() => setRegister("Admisiones 2027 - Registro General")} className="animate-rise-delay-2 mt-8 h-auto bg-brick px-6 py-3 font-semibold text-paper hover:bg-paper hover:text-ink">Agenda tu visita</Button>
+          </div>
+        </section>
         <section className="mx-auto max-w-6xl px-4 pb-8 pt-12 sm:px-6 lg:px-8">
-          <h1 className="animate-rise mx-auto mb-10 max-w-3xl text-center text-2xl font-extrabold leading-tight tracking-tight text-brick sm:text-3xl md:text-4xl">
+          <h2 className="animate-rise mx-auto mb-10 max-w-3xl text-center text-2xl font-extrabold leading-tight tracking-tight text-brick sm:text-3xl md:text-4xl">
             ¿Cómo podrás participar en el proceso de admisión?
-          </h1>
+          </h2>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((step, i) => (
               <div

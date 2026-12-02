@@ -1,6 +1,6 @@
 import { ShieldCheck } from "lucide-react";
 import icontecAsset from "@/assets/icontec-iqnet.png.asset.json";
-import alliesAsset from "@/assets/aliados-actualizados.png.asset.json";
+import alliesAsset from "@/assets/aliados-cinta-nueva.png.asset.json";
 import classroomAsset from "@/assets/estudiante-aula.jpg.asset.json";
 import greenSeal from "@/assets/sello-verde.png.asset.json";
 import francophoneLogo from "@/assets/colegio-francofono.png.asset.json";
@@ -62,7 +62,7 @@ export function InstitutionalSections() {
           <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-linear-to-l from-background to-transparent" />
           <div className="allies-track flex w-max">
             {[0, 1].map((copy) => (
-              <img key={copy} src={alliesAsset.url} alt={copy === 0 ? "Logos de aliados estratégicos del Colegio Emilio Valenzuela" : ""} aria-hidden={copy === 1} className="h-24 w-auto max-w-none shrink-0 md:h-32" />
+              <img key={copy} src={alliesAsset.url} alt={copy === 0 ? "Logos de aliados estratégicos del Colegio Emilio Valenzuela" : ""} aria-hidden={copy === 1} className="h-[72px] w-auto max-w-none shrink-0 md:h-[91px]" />
             ))}
           </div>
         </div>

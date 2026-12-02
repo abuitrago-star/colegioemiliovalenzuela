@@ -58,6 +58,7 @@
   --color-glass: var(--glass);
   --color-navigation: var(--navigation);
   --color-highlight: var(--highlight);
+  --color-pillar-back: var(--pillar-back);
 
   --font-sans: var(--font-body-name), ui-sans-serif, system-ui, sans-serif;
   --font-body: var(--font-body-name), ui-sans-serif, system-ui, sans-serif;
@@ -123,6 +124,7 @@
   --glass: oklch(99% 0.005 250 / 0.55);
   --navigation: #363742;
   --highlight: oklch(86% 0.17 88);
+  --pillar-back: oklch(0% 0 0);
   --news-background: oklch(100% 0 0);
   --sections-pattern-opacity: 0.08;
   --news-card-shade: linear-gradient(to top, oklch(22% 0.005 250 / 0.85) 0%, oklch(22% 0.005 250 / 0.6) 30%, oklch(22% 0.005 250 / 0.25) 60%, oklch(22% 0.005 250 / 0) 100%);
@@ -149,7 +151,13 @@
 @keyframes extracurricular-shine { 0%, 20% { transform: translateX(-150%); } 75%, 100% { transform: translateX(350%); } }
 .cta-red-fade { background: var(--cta-red-fade); }
 .allies-track { animation: allies-loop 40s linear infinite; }
-.sections-pattern { opacity: var(--sections-pattern-opacity); }
+.sections-pattern { opacity: var(--sections-pattern-opacity); background-repeat: repeat; background-size: 960px 540px; }
+.pillar-flip { perspective: 1000px; }
+.pillar-flip-inner { position: relative; transform-style: preserve-3d; transition: transform 650ms ease; }
+.pillar-face { backface-visibility: hidden; }
+.pillar-back { transform: rotateY(180deg); }
+.pillar-flip.is-flipped .pillar-flip-inner { transform: rotateY(180deg); }
+@media (hover: hover) { .pillar-flip:hover .pillar-flip-inner { transform: rotateY(180deg); } }
 @keyframes allies-loop { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 @media (max-width: 767px) {
   .cta-red-fade { background: oklch(58% 0.19 28 / 0.85); }
@@ -158,6 +166,7 @@
 @media (prefers-reduced-motion: reduce) {
   .news-piece, .formation-card, .formation-card img { transition: none; }
   .formation-card:hover, .formation-card:focus-within { transform: none; }
+  .pillar-flip-inner { transition: none; }
   .allies-track, .shine-band::after, .extracurricular-band::after, .animate-slow-zoom, .animate-rise, .animate-rise-delay-1, .animate-rise-delay-2 { animation: none; }
 }
 
