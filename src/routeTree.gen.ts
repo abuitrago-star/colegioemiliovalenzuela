@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdmisionesRouteImport } from './routes/admisiones'
 import { Route as ContactoRouteImport } from './routes/contacto'
+import { Route as PreescolarRouteImport } from './routes/preescolar'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,35 +29,44 @@ const ContactoRoute = ContactoRouteImport.update({
   path: '/contacto',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PreescolarRoute = PreescolarRouteImport.update({
+  id: '/preescolar',
+  path: '/preescolar',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admisiones': typeof AdmisionesRoute
   '/contacto': typeof ContactoRoute
+  '/preescolar': typeof PreescolarRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admisiones': typeof AdmisionesRoute
   '/contacto': typeof ContactoRoute
+  '/preescolar': typeof PreescolarRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/admisiones': typeof AdmisionesRoute
   '/contacto': typeof ContactoRoute
+  '/preescolar': typeof PreescolarRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/admisiones' | '/contacto'
+  fullPaths: '/' | '/admisiones' | '/contacto' | '/preescolar'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/admisiones' | '/contacto'
-  id: '__root__' | '/' | '/admisiones' | '/contacto'
+  to: '/' | '/admisiones' | '/contacto' | '/preescolar'
+  id: '__root__' | '/' | '/admisiones' | '/contacto' | '/preescolar'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdmisionesRoute: typeof AdmisionesRoute
   ContactoRoute: typeof ContactoRoute
+  PreescolarRoute: typeof PreescolarRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -82,6 +92,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/preescolar': {
+      id: '/preescolar'
+      path: '/preescolar'
+      fullPath: '/preescolar'
+      preLoaderRoute: typeof PreescolarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -89,6 +106,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdmisionesRoute: AdmisionesRoute,
   ContactoRoute: ContactoRoute,
+  PreescolarRoute: PreescolarRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -30,7 +30,7 @@ const platformSubmenuItems = [
 ];
 
 const formationSubmenuItems = [
-  { label: "Preescolar" },
+  { label: "Preescolar", href: "/preescolar" },
   { label: "Primaria" },
   { label: "Bachillerato" },
 ];
@@ -314,6 +314,12 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                   </a>
                 </li>
               </ul>
+              <Link
+                to="/contacto"
+                className="btn-shine mt-6 inline-flex items-center gap-2 rounded-full border-2 border-paper px-6 py-2.5 font-display text-sm font-semibold uppercase tracking-wide text-paper transition-all hover:-translate-y-0.5 hover:bg-paper hover:text-brick"
+              >
+                Contáctenos
+              </Link>
             </div>
 
             <div className="text-center md:text-left">

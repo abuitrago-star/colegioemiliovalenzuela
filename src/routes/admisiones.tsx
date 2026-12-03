@@ -74,7 +74,7 @@ function AdmissionsPage() {
           </div>
         </section>
         <section className="mx-auto max-w-6xl px-4 pb-8 pt-12 sm:px-6 lg:px-8">
-          <h2 className="animate-rise mx-auto mb-10 max-w-3xl text-center text-2xl font-extrabold leading-tight tracking-tight text-brick sm:text-3xl md:text-4xl">
+          <h2 className="animate-rise mx-auto mb-10 text-center text-2xl font-extrabold leading-tight tracking-tight text-brick sm:text-3xl lg:whitespace-nowrap lg:text-4xl">
             ¿Cómo podrás participar en el proceso de admisión?
           </h2>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
