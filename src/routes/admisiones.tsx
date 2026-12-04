@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
-import { Briefcase, GraduationCap, Send } from "lucide-react";
+import { Briefcase, GraduationCap, Plus, Send } from "lucide-react";
 import { SiteLayout } from "@/components/school/site-layout";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import gardenAsset from "@/assets/fachada-1.jpg.asset.json";
@@ -34,6 +34,44 @@ const tourSlides = [
   { tab: "Laboratorios", title: "Laboratorios de Ciencia y Tecnología", desc: "Aulas dotadas con herramientas STEM, robótica y experimentación práctica para todos los niveles.", img: img("1532094349884-543bc11b234d", 1000) },
   { tab: "Canchas Deportivas", title: "Escenarios Deportivos y Recreación", desc: "Canchas reglamentarias de fútbol, baloncesto y zonas seguras para el desarrollo físico integral.", img: img("1517466787929-bc90951d0974", 1000) },
 ];
+
+const faqs = [
+  { q: "¿Cuándo inician las inscripciones para 2027?", a: "El proceso de admisión 2027 ya está abierto. Puedes registrarte desde esta página o agendar una visita para conocer el colegio." },
+  { q: "¿Qué grados ofrece el colegio?", a: "Contamos con Preescolar (Prejardín a Transición), Básica Primaria, Básica Secundaria y Educación Media." },
+  { q: "¿Cuál es el calendario académico?", a: "Somos un colegio de Calendario A: el año escolar va de enero a diciembre." },
+  { q: "¿Qué idiomas se enseñan?", a: "Ofrecemos formación multilingüe en inglés, francés, alemán, portugués e italiano." },
+  { q: "¿Cómo son los pasos del proceso de admisión?", a: "Charla informativa, compra de formulario e inicio de proceso, evaluación y entrevista familiar, y finalmente resultados y matrícula." },
+  { q: "¿Con quién me comunico para resolver dudas?", a: "Escríbenos a admisiones@emiliovalenzuela.edu.co o llámanos al 312 480 44 41." },
+];
+
+function FaqSection() {
+  const [open, setOpen] = useState<number | null>(null);
+  return (
+    <section className="mx-auto max-w-3xl px-4 py-16 sm:px-6" aria-labelledby="faq-title">
+      <div className="mb-10 text-center">
+        <span className="text-xs font-bold uppercase tracking-widest text-brick">Centro de ayuda</span>
+        <h2 id="faq-title" className="mt-2 text-2xl font-extrabold text-ink sm:text-3xl">Preguntas frecuentes</h2>
+        <p className="mx-auto mt-3 max-w-xl text-sm text-ink-soft">Encuentra respuestas rápidas a las dudas más comunes sobre el proceso de admisión.</p>
+      </div>
+      <div className="space-y-3">
+        {faqs.map((f, i) => {
+          const active = open === i;
+          return (
+            <div key={f.q} className={`overflow-hidden rounded-xl border bg-paper transition-[border-color,box-shadow] duration-300 hover:border-brick ${active ? "border-brick shadow-md" : "border-line"}`}>
+              <button type="button" aria-expanded={active} aria-controls={`faq-${i}`} onClick={() => setOpen(active ? null : i)} className={`flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold transition-colors hover:bg-brick-soft hover:text-brick sm:text-base ${active ? "bg-brick-soft text-brick" : "text-ink"}`}>
+                <span>{i + 1}. {f.q}</span>
+                <Plus aria-hidden="true" className={`size-5 shrink-0 text-brick transition-transform duration-300 ${active ? "rotate-45" : ""}`} />
+              </button>
+              <div id={`faq-${i}`} className={`grid transition-[grid-template-rows] duration-300 ease-out ${active ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
+                <div className="overflow-hidden"><p className="px-5 pb-5 pt-1 text-sm leading-relaxed text-ink-soft">{f.a}</p></div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
 
 const field = "w-full rounded-xl border border-line bg-paper px-3.5 py-2.5 text-sm focus:border-brick focus:outline-hidden focus:ring-2 focus:ring-brick/20";
 const label = "mb-1 block text-xs font-semibold text-ink";
@@ -160,6 +198,7 @@ function AdmissionsPage() {
             </div>
           </div>
         </section>
+        <FaqSection />
       </main>
 
       <Dialog open={register !== null} onOpenChange={(o) => !o && setRegister(null)}>

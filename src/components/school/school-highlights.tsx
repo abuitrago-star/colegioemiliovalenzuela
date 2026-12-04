@@ -4,7 +4,7 @@ import useEmblaCarousel from "embla-carousel-react";
 import { ArrowLeft, ArrowRight, Globe2, GraduationCap, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import patternAsset from "@/assets/patron-secciones.png.asset.json";
+import patternAsset from "@/assets/patronfcev-3.png.asset.json";
 import classroomAsset from "@/assets/estudiante-aula.jpg.asset.json";
 
 function LatinCross(props: React.SVGProps<SVGSVGElement>) {

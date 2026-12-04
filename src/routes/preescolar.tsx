@@ -147,7 +147,7 @@ function PreschoolPage() {
           </div>
         </section>
 
-        <section id="ser-saber" className="scroll-mt-32 bg-panel py-20">
+        <section id="ser-saber" className="mb-20 scroll-mt-32 bg-panel py-20 lg:mb-28">
           <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2">
             <div className="relative mx-auto w-full max-w-md">
               <img src="https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=900&q=80" alt="Acompañamiento socioemocional en Preescolar" loading="lazy" className="aspect-[8/7] w-full rounded-[3rem] object-cover shadow-xl outline-2 outline-offset-8 outline-dashed outline-brick/40" />
@@ -174,69 +174,6 @@ function PreschoolPage() {
               </div>
               <div className="flex justify-center gap-2">{pillarsData.map((_, i) => <button key={i} type="button" aria-label={`Página ${i + 1}`} onClick={() => setPillar(i)} className={`h-2 rounded-full transition-all ${pillar === i ? "w-6 bg-brick" : "w-2 bg-line"}`} />)}</div>
             </div>
-          </div>
-        </section>
-
-        <section id="juego-viernes" className="mx-auto max-w-7xl scroll-mt-32 px-5 py-20 sm:px-8">
-          <div className="text-center">
-            <p className={eyebrow}>~ LÚDICA COMO MEDIADORA ~</p>
-            <h2 className="mt-2 font-display text-3xl font-bold text-ink sm:text-4xl">Aprendizaje A Través Del Juego</h2>
-            <p className="mx-auto mt-3 max-w-2xl text-ink-soft">Espacios donde la música, el movimiento acuático y los retos temáticos potencian cada habilidad de nuestros niños.</p>
-          </div>
-          <div className="mt-12 grid overflow-hidden rounded-3xl bg-paper shadow-md ring-1 ring-line md:grid-cols-2">
-            <div className="p-8">
-              <p className={eyebrow}>SEMILLERO MUSICAL & NATACIÓN</p>
-              <h3 className="mt-2 font-display text-2xl font-bold text-ink">Desarrollo Motor, Artístico y Acuático</h3>
-              <div className="mt-5 flex flex-wrap gap-2">
-                {(["musica", "natacion"] as const).map((t) => <button key={t} type="button" onClick={() => setTab(t)} className={`rounded-full px-4 py-2 text-sm font-semibold ${tab === t ? "bg-brick text-paper" : "bg-panel text-ink hover:bg-brick-soft"}`}>{t === "musica" ? "🎵 Semillero Musical" : "🏊 Clases de Natación"}</button>)}
-              </div>
-              <div key={tab} className="animate-rise mt-5 space-y-4 text-sm leading-relaxed text-ink-soft">
-                {tab === "musica" ? <p>Además de nuestras clases de música, el <strong>“semillero musical”</strong> es un espacio en el cual los niños y niñas tienen la oportunidad de explorar y potenciar sus habilidades de escucha y coordinación motora a través del reconocimiento de diferentes instrumentos demostrando sus talentos en los eventos institucionales.</p> : <p>Dentro del horario escolar nuestros niños y niñas tienen la posibilidad de asistir a <strong>clases de natación</strong> fortaleciendo así sus habilidades motrices y afianzando las destrezas y seguridad en los ambientes acuáticos.</p>}
-                <ul className="space-y-1.5">{(tab === "musica" ? ["Escucha activa", "Coordinación motora", "Eventos institucionales"] : ["Dentro del horario escolar", "Seguridad acuática", "Destrezas motrices"]).map((h) => <li key={h} className="flex items-center gap-2 font-semibold text-ink"><CheckCircle2 aria-hidden="true" className="size-4 text-brick" />{h}</li>)}</ul>
-              </div>
-            </div>
-            <div className="relative min-h-72">
-              <img src={tab === "musica" ? "https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?auto=format&fit=crop&w=900&q=80" : "https://images.unsplash.com/photo-1530549387789-4c1017266635?auto=format&fit=crop&w=900&q=80"} alt="Semillero musical y natación en Preescolar" loading="lazy" className="absolute inset-0 size-full object-cover" />
-              <span className="absolute bottom-4 left-4 rounded-full bg-paper/90 px-3 py-1.5 text-xs font-bold text-ink">✨ Integrado en la jornada escolar</span>
-            </div>
-          </div>
-          <div className="mt-8 grid overflow-hidden rounded-3xl bg-paper shadow-md ring-1 ring-line md:grid-cols-2">
-            <button type="button" onClick={() => setVideo(true)} className="group relative min-h-72 overflow-hidden bg-ink text-left">
-              <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=900&q=80" alt="St Patrick's Day | It's Friday - Emilio Valenzuela" loading="lazy" className="absolute inset-0 size-full object-cover opacity-70 transition-transform duration-700 group-hover:scale-105" />
-              <span className="absolute inset-0 grid place-items-center"><span className="flex flex-col items-center gap-2 text-paper"><span className="grid size-16 place-items-center rounded-full bg-brick shadow-xl transition-transform group-hover:scale-110"><Play aria-hidden="true" className="size-7 fill-paper" /></span><span className="text-sm font-bold">Ver experiencia en video</span></span></span>
-              <span className="absolute left-4 top-4 text-sm font-bold text-paper">St Patrick's Day | It's Friday</span>
-            </button>
-            <div className="p-8">
-              <p className={eyebrow}>¡VIERNES TEMÁTICOS! · ENGLISH & FUN</p>
-              <h3 className="mt-2 font-display text-2xl font-bold text-ink">It’s Friday: Retos y Estaciones</h3>
-              <p className="mt-3 text-sm leading-relaxed text-ink-soft"><strong>It’s Friday</strong>, para nuestros niños los viernes son diferentes y muy coloridos, vivimos días de retos motrices, competencias intercursos, estaciones temáticas de acuerdo a lo trabajado durante el mes.</p>
-              <p className="mt-3 text-sm leading-relaxed text-ink-soft">A partir de la lúdica como mediadora en el aprendizaje, propiciamos actividades que favorecen la <strong>autonomía, la motricidad, la creatividad, la resolución de problemas, el razonamiento, la comprensión lectora y el uso del inglés en la cotidianidad</strong>.</p>
-              <div className="mt-5 grid grid-cols-4 gap-2 text-center">{[["100%", "Lúdico"], ["7+", "Habilidades"], ["Inglés", "Cotidiano"], ["Retos", "Intercursos"]].map(([a, b]) => <div key={b} className="rounded-xl bg-panel p-2"><p className="font-display font-bold text-brick">{a}</p><p className="text-[10px] text-ink-soft">{b}</p></div>)}</div>
-            </div>
-          </div>
-          <div className="mt-8 flex items-center gap-4 rounded-2xl bg-brick px-6 py-5 text-paper">
-            <HeartHandshake aria-hidden="true" className="size-8 shrink-0" />
-            <div><p className="text-xs font-bold tracking-widest text-paper/80">AMBIENTES CÁLIDOS Y SEGUROS</p><h4 className="font-display text-lg font-bold">La felicidad de los niños y niñas es nuestro principal propósito</h4></div>
-          </div>
-        </section>
-
-        <section id="familia-emilista" className="bg-panel py-20">
-          <div className="mx-auto max-w-6xl px-5 sm:px-8">
-            <div className="text-center">
-              <p className={eyebrow}>~ ADMISIONES Y COMUNIDAD ~</p>
-              <h2 className="mt-2 font-display text-3xl font-bold text-ink sm:text-4xl">Ven y forma parte de la Familia Emilista</h2>
-              <p className="mt-3 text-ink-soft">Desde su SER, vivir el saber y el saber hacer</p>
-            </div>
-            <div className="mt-10 grid overflow-hidden rounded-3xl bg-paper shadow-md md:grid-cols-2">
-              <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=80" alt="Comunidad educativa Preescolar Colegio Emilio Valenzuela" loading="lazy" className="h-full min-h-64 w-full object-cover" />
-              <div className="p-8">
-                <p className="text-xs font-bold text-brick">Inscripciones Abiertas • Pre-Jardín, Jardín y Transición</p>
-                <h3 className="mt-2 font-display text-2xl font-bold text-ink">Una aventura llena de valores, naturaleza y aprendizaje feliz</h3>
-                <p className="mt-3 text-sm leading-relaxed text-ink-soft">La formación humana es uno de nuestros pilares, por tal razón el desarrollo socioemocional es parte fundamental del proceso. Los tutores y el equipo de orientación escolar acompañan a los estudiantes y padres de familia brindando diferentes estrategias desde la prevención.</p>
-                <button type="button" onClick={() => setVisit(true)} className="btn-shine mt-6 inline-flex items-center gap-2 rounded-full bg-brick px-6 py-3 text-sm font-bold text-paper shadow-md transition-all hover:-translate-y-0.5 hover:bg-highlight hover:text-ink">Solicitar información / Agendar visita <Sparkles aria-hidden="true" className="size-4" /></button>
-              </div>
-            </div>
-            <InfoColumns />
           </div>
         </section>
       </main>

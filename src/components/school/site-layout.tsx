@@ -32,10 +32,38 @@ const platformSubmenuItems = [
 const formationSubmenuItems = [
   { label: "Preescolar", href: "/preescolar" },
   { label: "Primaria" },
-  { label: "Bachillerato" },
+  { label: "Bachillerato", children: [{ label: "Primera sección" }, { label: "Segunda sección" }] },
 ];
 
-const submenus: Record<string, { label: string; href?: string }[]> = {
+type SubmenuItem = { label: string; href?: string; children?: { label: string; href?: string }[] };
+
+function NestedSubmenu({ item, tabbable, mobile }: { item: SubmenuItem; tabbable: boolean; mobile?: boolean }) {
+  const [open, setOpen] = useState(false);
+  const base = mobile
+    ? "rounded-md px-3 py-2.5 font-body text-sm font-medium text-ink-soft transition-colors hover:bg-brick hover:font-semibold hover:text-paper"
+    : "rounded-lg px-4 py-3 font-body text-sm font-medium text-ink transition-all hover:bg-brick hover:font-semibold hover:text-paper";
+  return (
+    <div>
+      <button type="button" tabIndex={tabbable ? 0 : -1} aria-expanded={open} onClick={() => setOpen((o) => !o)} className={`flex w-full items-center justify-between text-left ${base}`}>
+        {item.label}
+        <ChevronDown aria-hidden="true" className={`size-3.5 transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
+      </button>
+      <div className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
+        <div className="overflow-hidden">
+          <div className="ml-4 grid gap-1 border-l border-line py-1 pl-3">
+            {(item.children ?? []).map((child) => (
+              <a key={child.label} href={child.href} aria-disabled={!child.href} tabIndex={open && tabbable ? 0 : -1} onClick={(e) => { if (!child.href) e.preventDefault(); }} className={base}>
+                {child.label}
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const submenus: Record<string, SubmenuItem[]> = {
   Plataformas: platformSubmenuItems,
   Formación: formationSubmenuItems,
 };
@@ -161,7 +189,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                     }`}
                   >
                     <div className="overflow-hidden rounded-xl bg-paper p-2 shadow-xl ring-1 ring-line">
-                      {(submenus[item.label] ?? []).map((subitem) => (
+                      {(submenus[item.label] ?? []).map((subitem) => subitem.children ? (<NestedSubmenu key={subitem.label} item={subitem} tabbable={openMenu === item.label} />) : (
                         <a
                           key={subitem.label}
                           role="menuitem"
@@ -243,7 +271,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                       >
                         <div className="overflow-hidden">
                           <div className="ml-4 grid gap-1 border-l border-line py-1 pl-3">
-                            {(submenus[item.label] ?? []).map((subitem) => (
+                            {(submenus[item.label] ?? []).map((subitem) => subitem.children ? (<NestedSubmenu key={subitem.label} item={subitem} tabbable={mobileOpenMenu === item.label} mobile />) : (
                               <a
                                 key={subitem.label}
                                 href={subitem.href}

@@ -4,7 +4,7 @@ import { menuItems } from "./navigation-settings";
 
 test("sitúa Admisiones primero y Formación al final", () => {
     assert.deepEqual(menuItems.map((item) => item.label), [
-      "Admisiones", "Quiénes somos", "Plataformas", "Formación",
+      "Admisiones", "Conócenos", "Plataformas", "Formación",
     ]);
 });
 test("abre la página interna de Admisiones", () => {
