@@ -1,3 +1,4 @@
+import preschoolPattern from "@/assets/patronpreescolar.png.asset.json";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { ArrowRight, CalendarClock, CheckCircle2, ChevronLeft, ChevronRight, ExternalLink, HeartHandshake, Play, Sparkles } from "lucide-react";
@@ -111,6 +112,7 @@ function PreschoolPage() {
           </div>
         </section>
 
+        <div className="bg-cover bg-center" style={{ backgroundImage: `url(${preschoolPattern.url})` }}>
         <section id="un-dia" className="mx-auto max-w-7xl scroll-mt-32 px-5 py-20 sm:px-8">
           <div className="grid items-center gap-10 lg:grid-cols-2">
             <div className="space-y-4">
@@ -146,6 +148,7 @@ function PreschoolPage() {
             ))}
           </div>
         </section>
+        </div>
 
         <section id="ser-saber" className="mb-20 scroll-mt-32 bg-panel py-20 lg:mb-28">
           <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2">

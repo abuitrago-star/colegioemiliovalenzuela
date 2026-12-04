@@ -76,18 +76,18 @@ const quickLinks = [
 ];
 
 const socialLinks = [
-  { label: "Facebook", href: "#", icon: facebookIcon.url, target: "_blank" },
+  { label: "Facebook", href: "https://es-la.facebook.com/colegioemiliovalenzuela/", icon: facebookIcon.url, target: "_blank" },
   { label: "Instagram", href: "https://www.instagram.com/fcev_oficial?igshid=YmMyMTA2M2Y%3D", icon: instagramIcon.url, target: "_blank" },
-  { label: "TikTok", href: "#", icon: tiktokIcon.url, target: "_blank" },
-  { label: "YouTube", href: "#", icon: youtubeIcon.url, target: "_blank" },
-  { label: "LinkedIn", href: "#", icon: linkedinIcon.url, target: "_blank" },
-  { label: "Phidias", href: "/#plataformas", icon: phidiasIcon.url },
+  { label: "TikTok", href: "https://www.tiktok.com/@emiliovalenzuelaoficial", icon: tiktokIcon.url, target: "_blank" },
+  { label: "YouTube", href: "https://www.youtube.com/c/EmilioValenzuelaOficial", icon: youtubeIcon.url, target: "_blank" },
+  { label: "LinkedIn", href: "https://co.linkedin.com/company/colegio-emilio-valenzuela", icon: linkedinIcon.url, target: "_blank" },
+  { label: "Phidias", href: "https://emiliovalenzuela.phidias.co/", icon: phidiasIcon.url, target: "_blank" },
 ];
 
 const headerLogos = [
-  { label: "Phidias", href: "/#plataformas", src: phidiasLogo.url, size: "h-8 w-20" },
+  { label: "Phidias", href: "https://emiliovalenzuela.phidias.co/", external: true, src: phidiasLogo.url, size: "h-8 w-20" },
   { label: "Correo", href: "mailto:contactenos@emiliovalenzuela.edu.co", src: correoIcon.url, size: "h-6 w-14" },
-  { label: "SGC", href: "#", src: sgcLogo.url, size: "h-6 w-14" },
+  { label: "SGC", href: "https://sites.google.com/emiliovalenzuela.edu.co/documentos-controlados-fcev/inicio?pli=1&authuser=1", external: true, src: sgcLogo.url, size: "h-6 w-14" },
 ];
 
 function HeaderLogos({ onNavigate }: { onNavigate?: () => void }) {
@@ -97,6 +97,7 @@ function HeaderLogos({ onNavigate }: { onNavigate?: () => void }) {
         <a
           key={logo.label}
           href={logo.href}
+          {...("external" in logo && logo.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
           aria-label={logo.label}
           title={logo.label}
           onClick={onNavigate}
@@ -410,14 +411,18 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                 </div>
               </div>
               <div className="text-center md:text-right">
-                <p className="text-xs uppercase tracking-widest text-paper/70 mb-3">
+                <p className="font-display text-lg uppercase tracking-wide mb-4">
                   Medios de pago
                 </p>
-                <img
-                  src={pseLogo.url}
-                  alt="PSE - Pagos Seguros en Línea"
-                  className="h-10 w-auto mx-auto md:ml-auto md:mr-0"
-                />
+                <a
+                  href="https://checkout.wompi.co/method"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Pagar con PSE"
+                  className="inline-grid place-items-center rounded-full px-3 py-1.5 ring-1 ring-paper/40 transition-colors hover:bg-paper/10"
+                >
+                  <img src={pseLogo.url} alt="PSE - Pagos Seguros en Línea" className="h-10 w-auto" />
+                </a>
               </div>
             </div>
           </div>
