@@ -1,6 +1,7 @@
 import preschoolPattern from "@/assets/patronpreescolar.png.asset.json";
+import preschoolCursor from "@/assets/preescolar-cursor.svg.asset.json";
 import { createFileRoute } from "@tanstack/react-router";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { ArrowRight, CalendarClock, CheckCircle2, ChevronLeft, ChevronRight, ExternalLink, HeartHandshake, Play, Sparkles } from "lucide-react";
 import { SiteLayout } from "@/components/school/site-layout";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -38,6 +39,14 @@ const field = "w-full rounded-xl border border-line bg-paper px-3.5 py-2.5 text-
 type Experience = (typeof experiencesData)[number];
 
 function PreschoolPage() {
+  useEffect(() => {
+    document.body.style.setProperty("--preschool-cursor", `url("${preschoolCursor.url}") 3 3, auto`);
+    document.body.classList.add("preschool-cursor");
+    return () => {
+      document.body.classList.remove("preschool-cursor");
+      document.body.style.removeProperty("--preschool-cursor");
+    };
+  }, []);
   const [filter, setFilter] = useState<string | null>(null);
   const [detail, setDetail] = useState<Experience | null>(null);
   const [schedule, setSchedule] = useState<string | null>(null);
@@ -112,7 +121,8 @@ function PreschoolPage() {
           </div>
         </section>
 
-        <div className="bg-cover bg-center" style={{ backgroundImage: `url(${preschoolPattern.url})` }}>
+        <div className="relative isolate bg-paper">
+        <img src={preschoolPattern.url} alt="" aria-hidden="true" loading="lazy" className="pointer-events-none absolute inset-0 -z-10 size-full object-cover opacity-20" />
         <section id="un-dia" className="mx-auto max-w-7xl scroll-mt-32 px-5 py-20 sm:px-8">
           <div className="grid items-center gap-10 lg:grid-cols-2">
             <div className="space-y-4">

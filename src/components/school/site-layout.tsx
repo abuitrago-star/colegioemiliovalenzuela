@@ -18,52 +18,11 @@ import tiktokIcon from "@/assets/social/tiktok.png.asset.json";
 import phidiasIcon from "@/assets/social/phidias.png.asset.json";
 import phidiasLogo from "@/assets/logo-phidias.png.asset.json";
 import pseLogo from "@/assets/logo-pse-blanco.png.asset.json";
-import { menuItems, psePaymentUrl } from "./navigation-settings";
+import { formationSubmenuItems, menuItems, platformSubmenuItems, psePaymentUrl } from "./navigation-settings";
 
-const platformSubmenuItems = [
-  { label: "Phidias", href: "#" },
-  { label: "CodePay", href: "#" },
-  { label: "UNO¡", href: "#" },
-  { label: "Moodle", href: "#" },
-  { label: "La culturethèque", href: "#" },
-  { label: "Griky", href: "#" },
-];
+type SubmenuItem = { label: string; href?: string };
 
-const formationSubmenuItems = [
-  { label: "Preescolar", href: "/preescolar" },
-  { label: "Primaria" },
-  { label: "Bachillerato", children: [{ label: "Primera sección" }, { label: "Segunda sección" }] },
-];
-
-type SubmenuItem = { label: string; href?: string; children?: { label: string; href?: string }[] };
-
-function NestedSubmenu({ item, tabbable, mobile }: { item: SubmenuItem; tabbable: boolean; mobile?: boolean }) {
-  const [open, setOpen] = useState(false);
-  const base = mobile
-    ? "rounded-md px-3 py-2.5 font-body text-sm font-medium text-ink-soft transition-colors hover:bg-brick hover:font-semibold hover:text-paper"
-    : "rounded-lg px-4 py-3 font-body text-sm font-medium text-ink transition-all hover:bg-brick hover:font-semibold hover:text-paper";
-  return (
-    <div>
-      <button type="button" tabIndex={tabbable ? 0 : -1} aria-expanded={open} onClick={() => setOpen((o) => !o)} className={`flex w-full items-center justify-between text-left ${base}`}>
-        {item.label}
-        <ChevronDown aria-hidden="true" className={`size-3.5 transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
-      </button>
-      <div className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
-        <div className="overflow-hidden">
-          <div className="ml-4 grid gap-1 border-l border-line py-1 pl-3">
-            {(item.children ?? []).map((child) => (
-              <a key={child.label} href={child.href} aria-disabled={!child.href} tabIndex={open && tabbable ? 0 : -1} onClick={(e) => { if (!child.href) e.preventDefault(); }} className={base}>
-                {child.label}
-              </a>
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-const submenus: Record<string, SubmenuItem[]> = {
+const submenus: Record<string, readonly SubmenuItem[]> = {
   Plataformas: platformSubmenuItems,
   Formación: formationSubmenuItems,
 };
@@ -190,12 +149,13 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                     }`}
                   >
                     <div className="overflow-hidden rounded-xl bg-paper p-2 shadow-xl ring-1 ring-line">
-                      {(submenus[item.label] ?? []).map((subitem) => subitem.children ? (<NestedSubmenu key={subitem.label} item={subitem} tabbable={openMenu === item.label} />) : (
+                      {(submenus[item.label] ?? []).map((subitem) => (
                         <a
                           key={subitem.label}
                           role="menuitem"
                           tabIndex={openMenu === item.label ? 0 : -1}
                           href={subitem.href}
+                          {...(subitem.href?.startsWith("https://") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                           aria-disabled={!subitem.href}
                           onClick={(event) => {
                             if (!subitem.href) { event.preventDefault(); return; }
@@ -272,10 +232,11 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                       >
                         <div className="overflow-hidden">
                           <div className="ml-4 grid gap-1 border-l border-line py-1 pl-3">
-                            {(submenus[item.label] ?? []).map((subitem) => subitem.children ? (<NestedSubmenu key={subitem.label} item={subitem} tabbable={mobileOpenMenu === item.label} mobile />) : (
+                            {(submenus[item.label] ?? []).map((subitem) => (
                               <a
                                 key={subitem.label}
                                 href={subitem.href}
+                                {...(subitem.href?.startsWith("https://") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                           aria-disabled={!subitem.href}
                                 tabIndex={mobileOpenMenu === item.label ? 0 : -1}
                                 onClick={(event) => {

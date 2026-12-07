@@ -138,6 +138,10 @@
 }
 
 .conocenos-hero-shade { background: var(--conocenos-hero-shade); }
+@media (hover: hover) and (pointer: fine) {
+  body.preschool-cursor, body.preschool-cursor * { cursor: var(--preschool-cursor); }
+  body.preschool-cursor :is(input, textarea, [contenteditable="true"]) { cursor: text; }
+}
 .conocenos-flip { perspective: 1200px; }
 .conocenos-flip-inner { position: relative; transform-style: preserve-3d; transition: transform 750ms cubic-bezier(0.22, 1, 0.36, 1); }
 .conocenos-face { backface-visibility: hidden; }
