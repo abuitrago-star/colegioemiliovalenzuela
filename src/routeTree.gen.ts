@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdmisionesRouteImport } from './routes/admisiones'
+import { Route as ConocenosRouteImport } from './routes/conocenos'
 import { Route as ContactoRouteImport } from './routes/contacto'
 import { Route as PreescolarRouteImport } from './routes/preescolar'
 
@@ -22,6 +23,11 @@ const IndexRoute = IndexRouteImport.update({
 const AdmisionesRoute = AdmisionesRouteImport.update({
   id: '/admisiones',
   path: '/admisiones',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConocenosRoute = ConocenosRouteImport.update({
+  id: '/conocenos',
+  path: '/conocenos',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactoRoute = ContactoRouteImport.update({
@@ -38,12 +44,14 @@ const PreescolarRoute = PreescolarRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admisiones': typeof AdmisionesRoute
+  '/conocenos': typeof ConocenosRoute
   '/contacto': typeof ContactoRoute
   '/preescolar': typeof PreescolarRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admisiones': typeof AdmisionesRoute
+  '/conocenos': typeof ConocenosRoute
   '/contacto': typeof ContactoRoute
   '/preescolar': typeof PreescolarRoute
 }
@@ -51,20 +59,28 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/admisiones': typeof AdmisionesRoute
+  '/conocenos': typeof ConocenosRoute
   '/contacto': typeof ContactoRoute
   '/preescolar': typeof PreescolarRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/admisiones' | '/contacto' | '/preescolar'
+  fullPaths: '/' | '/admisiones' | '/conocenos' | '/contacto' | '/preescolar'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/admisiones' | '/contacto' | '/preescolar'
-  id: '__root__' | '/' | '/admisiones' | '/contacto' | '/preescolar'
+  to: '/' | '/admisiones' | '/conocenos' | '/contacto' | '/preescolar'
+  id:
+    | '__root__'
+    | '/'
+    | '/admisiones'
+    | '/conocenos'
+    | '/contacto'
+    | '/preescolar'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdmisionesRoute: typeof AdmisionesRoute
+  ConocenosRoute: typeof ConocenosRoute
   ContactoRoute: typeof ContactoRoute
   PreescolarRoute: typeof PreescolarRoute
 }
@@ -83,6 +99,13 @@ declare module '@tanstack/react-router' {
       path: '/admisiones'
       fullPath: '/admisiones'
       preLoaderRoute: typeof AdmisionesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/conocenos': {
+      id: '/conocenos'
+      path: '/conocenos'
+      fullPath: '/conocenos'
+      preLoaderRoute: typeof ConocenosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contacto': {
@@ -105,6 +128,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdmisionesRoute: AdmisionesRoute,
+  ConocenosRoute: ConocenosRoute,
   ContactoRoute: ContactoRoute,
   PreescolarRoute: PreescolarRoute,
 }
