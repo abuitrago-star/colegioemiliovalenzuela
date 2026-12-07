@@ -18,7 +18,7 @@ import tiktokIcon from "@/assets/social/tiktok.png.asset.json";
 import phidiasIcon from "@/assets/social/phidias.png.asset.json";
 import phidiasLogo from "@/assets/logo-phidias.png.asset.json";
 import pseLogo from "@/assets/logo-pse-blanco.png.asset.json";
-import { menuItems } from "./navigation-settings";
+import { menuItems, psePaymentUrl } from "./navigation-settings";
 
 const platformSubmenuItems = [
   { label: "Phidias", href: "#" },
@@ -415,7 +415,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                   Medios de pago
                 </p>
                 <a
-                  href="https://checkout.wompi.co/method"
+                  href={psePaymentUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Pagar con PSE"

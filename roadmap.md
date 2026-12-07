@@ -1,4 +1,7 @@
 # Ajustes solicitados
+- [x] Crear Conócenos con el diseño entregado, enlazar el menú y verificar computador y celular.
+- [x] Actualizar y comprobar el enlace de PSE.
+- [ ] Conectar el video institucional y los botones Políticas y Servicios de Conócenos cuando se reciban sus enlaces oficiales.
 - [ ] Reemplazar la cinta de aliados sin ampliarla sobre su resolución original y limitar el patrón nuevo a Secciones.
 - [ ] Añadir imágenes tenues y reversos negros informativos a las cuatro tarjetas institucionales.
 - [ ] Reordenar el menú y añadir la página Contacto conservando los accesos compartidos.

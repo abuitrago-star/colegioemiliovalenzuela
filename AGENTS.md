@@ -15,3 +15,4 @@
 - Keep certification, distinctions, allies marquee and closing CTA in src/components/school/institutional-sections.tsx; anchors quienes-somos, plataformas and admisiones live there because nav links target them.
 - Define shared desktop/mobile destinations in navigation-settings.ts so both menus keep the same order and typed route targets.
 - Keep institutional pillar flips in FormationHighlights with hover and button activation so touch and keyboard users can read the reverse.
+- Keep the Conócenos page at /conocenos with SiteLayout and scoped conozcanos styles so its reference design does not change shared pages.
