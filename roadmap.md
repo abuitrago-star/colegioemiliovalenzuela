@@ -1,17 +1,10 @@
 # Ajustes solicitados
-- [x] Crear Conócenos con el diseño entregado, enlazar el menú y verificar computador y celular.
-- [x] Actualizar y comprobar el enlace de PSE.
-- [ ] Conectar el video institucional y los botones Políticas y Servicios de Conócenos cuando se reciban sus enlaces oficiales.
-- [ ] Reemplazar la cinta de aliados sin ampliarla sobre su resolución original y limitar el patrón nuevo a Secciones.
-- [ ] Añadir imágenes tenues y reversos negros informativos a las cuatro tarjetas institucionales.
-- [ ] Reordenar el menú y añadir la página Contacto conservando los accesos compartidos.
-- [ ] Añadir el banner ADMISIONES 2027 (video pendiente de entrega del usuario).
-- [ ] Verificar estos cambios en computador y celular.
-- [x] Simplificar Quiénes somos y Formación, actualizar el banner, el patrón, los logos y la cinta de aliados, y separar el cierre del pie de página.
-- [x] Ajustar la posición del texto del banner.
-- [x] Diseñar las tarjetas de formación y el banner extracurricular según la referencia, con destello y resplandor rojo.
-- [ ] Rediseñar el carrusel con cinco noticias, avance cada 5 segundos, textos internos y flechas laterales.
-- [ ] Añadir el título SECCIONES y las cuatro tarjetas institucionales de la referencia.
-- [ ] Probar el temporizador y verificar escritorio, móvil y controles del carrusel.
-- [ ] Conectar Formación cuando se reciban sus enlaces oficiales (pendiente del usuario).
-- [ ] Sustituir los temas provisionales por noticias oficiales cuando el usuario entregue contenido.
+- [ ] Crear el directorio Contacto y Dependencias con el diseño entregado y enlazarlo desde Contáctenos.
+- [ ] Crear Bachillerato con el diseño entregado y enlazarlo desde Formación.
+- [ ] Hacer funcionales Políticas y Servicios en Conócenos.
+- [ ] Completar el acceso al video institucional, Trabaja con nosotros y la ventana de CV con validación PDF de 10 MB.
+- [ ] Verificar navegación, formularios y presentación en escritorio y móvil.
+- [ ] Sustituir las fotografías provisionales por material oficial cuando se reciba.
+- [ ] Conectar descargas de manuales, horarios, cronograma y PEI cuando se reciban los PDF oficiales.
+- [ ] Conectar Primaria cuando se reciba su página o enlace oficial.
+- [ ] Sustituir los temas provisionales por noticias oficiales cuando se entregue contenido.

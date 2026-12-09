@@ -1,9 +1,11 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { useState, type FormEvent } from "react";
-import { FileText, Play, ExternalLink, Send } from "lucide-react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
+import { FileText, Play, ExternalLink } from "lucide-react";
 import { SiteLayout } from "@/components/school/site-layout";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription, DialogClose } from "@/components/ui/dialog";
+import { CvApplicationDialog } from "@/components/school/cv-application-dialog";
+import { institutionalVideoUrl } from "@/components/school/navigation-settings";
 import garden from "@/assets/fachada-1.jpg.asset.json";
 import library from "@/assets/fachada-3.jpg.asset.json";
 import classroom from "@/assets/estudiante-aula.jpg.asset.json";
@@ -32,7 +34,6 @@ const content = {
   ]
 };
 const primaryButton = "h-auto px-8 py-3 text-base font-semibold bg-brick text-paper transition-all hover:-translate-y-0.5 hover:bg-brick/90";
-const field = "mt-1.5 w-full rounded-lg border border-line bg-paper px-4 py-2.5 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-brick/30";
 
 function IdentityCard({ title, text, image }: { title: string; text: string; image: string }) {
   const [flipped, setFlipped] = useState(false);
@@ -53,18 +54,13 @@ function IdentityCard({ title, text, image }: { title: string; text: string; ima
   );
 }
 
-function PatternStrip({ children }: { children: React.ReactNode }) {
-  return <section className="relative isolate overflow-hidden bg-paper px-6 py-8"><img src={pattern.url} alt="" aria-hidden="true" loading="lazy" className="pointer-events-none absolute inset-0 -z-10 size-full object-cover opacity-[0.06]" /><div className="mx-auto max-w-[940px]">{children}</div></section>;
+function PatternStrip({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+  return <section className={`relative isolate overflow-hidden bg-paper px-6 py-8 ${className}`}><img src={pattern.url} alt="" aria-hidden="true" loading="lazy" className="pointer-events-none absolute inset-0 -z-10 size-full object-cover opacity-[0.06]" /><div className="mx-auto max-w-[940px]">{children}</div></section>;
 }
 
 function ConocenosPage() {
-  const [modal, setModal] = useState<"video" | "cv" | "philosophy" | null>(null);
-  const submitCv = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const values = new FormData(event.currentTarget);
-    const body = ["Postulación · Colegio Emilio Valenzuela", ...Array.from(values.entries()).map(([key, value]) => `${key}: ${String(value)}`), "Adjunto mi hoja de vida en PDF."].join("\n");
-    window.location.href = `mailto:contactenos@emiliovalenzuela.edu.co?subject=${encodeURIComponent("Postulación Familia Emilista")}&body=${encodeURIComponent(body)}`;
-  };
+  const [modal, setModal] = useState<"video" | "philosophy" | null>(null);
+  const [cvOpen, setCvOpen] = useState(false);
   return <SiteLayout>
     <main className="conocenos-page bg-paper text-ink-soft">
       <section className="relative flex min-h-[350px] items-center justify-center overflow-hidden px-6 py-16 text-center sm:min-h-[380px]">
@@ -93,9 +89,9 @@ function ConocenosPage() {
         <img src={classroom.url} alt="Estudiante del colegio en el aula" loading="lazy" className="absolute inset-y-0 right-0 -z-10 h-full w-full object-cover md:w-3/5" />
         <div className="extracurricular-shade absolute inset-0 -z-10" />
         <div className="relative mx-auto max-w-[940px] px-6 py-8">
-          <h2 className="text-xl font-bold uppercase sm:text-2xl">¡Nuestros valores!</h2>
+          <h2 className="text-xl font-bold uppercase sm:text-2xl">Trabaja con nosotros</h2>
           <p className="mb-4 mt-1 text-sm text-paper/90 sm:text-base">Ven y forma parte de la familia Emilista</p>
-          <Button className="h-auto bg-highlight px-7 py-2.5 font-semibold text-navigation hover:-translate-y-0.5 hover:bg-paper" onClick={() => setModal("cv")}><FileText aria-hidden="true" />Enviar CV</Button>
+          <Button className="h-auto bg-highlight px-7 py-2.5 font-semibold text-navigation hover:-translate-y-0.5 hover:bg-paper" onClick={() => setCvOpen(true)}><FileText aria-hidden="true" />Enviar CV</Button>
         </div>
       </section>
 
@@ -111,34 +107,30 @@ function ConocenosPage() {
           </div>
         </div>
       </section>
-      <PatternStrip><div className="grid gap-6 sm:grid-cols-2 sm:gap-10">{["Políticas", "Servicios"].map((label) => <span key={label} title="Enlace pendiente de entrega"><Button disabled className={`${primaryButton} w-full py-4 text-lg`}>{label}</Button></span>)}</div></PatternStrip>
+      <PatternStrip className="pb-20 sm:pb-24"><div className="grid gap-6 sm:grid-cols-2 sm:gap-10">
+        <Button asChild className={`${primaryButton} w-full py-4 text-lg`}><a href="https://sites.google.com/emiliovalenzuela.edu.co/documentos-controlados-fcev/inicio?pli=1&authuser=1" target="_blank" rel="noopener noreferrer">Políticas<ExternalLink aria-hidden="true" /></a></Button>
+        <Button asChild className={`${primaryButton} w-full py-4 text-lg`}><Link to="/contacto" hash="dependencias">Servicios</Link></Button>
+      </div></PatternStrip>
     </main>
 
     <Dialog open={modal !== null} onOpenChange={(open) => { if (!open) setModal(null); }}>
       <DialogContent className="max-h-[88dvh] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto rounded-lg bg-paper p-6 sm:p-7">
-        <DialogTitle className="pr-6 text-xl font-bold text-navigation">{modal === "video" ? "Video institucional · Colegio Emilio Valenzuela" : modal === "cv" ? "Enviar CV" : "Filosofía institucional"}</DialogTitle>
-        <DialogDescription>{modal === "cv" ? "Trabaja con nosotros · Colegio Emilio Valenzuela" : "Proyecto educativo humanista, cristiano y bilingüe"}</DialogDescription>
+        <DialogTitle className="pr-6 text-xl font-bold text-navigation">{modal === "video" ? "Video institucional · Colegio Emilio Valenzuela" : "Filosofía institucional"}</DialogTitle>
+        <DialogDescription>Proyecto educativo humanista, cristiano y bilingüe</DialogDescription>
         {modal === "philosophy" && <div className="space-y-4 text-justify text-sm leading-[1.8] text-ink-soft">{content.philosophy.map((text) => <p key={text}>{text}</p>)}</div>}
         {modal === "video" && <div>
-          <div className="relative flex aspect-video flex-col items-center justify-center overflow-hidden rounded-lg bg-navigation p-6 text-center text-paper">
-            <img src={garden.url} alt="" className="absolute inset-0 size-full object-cover" /><span className="absolute inset-0 bg-ink/70" />
+          <a href={institutionalVideoUrl} target="_blank" rel="noopener noreferrer" className="group relative flex aspect-video flex-col items-center justify-center overflow-hidden rounded-lg bg-navigation p-6 text-center text-paper">
+            <img src={garden.url} alt="Patio del Colegio Emilio Valenzuela" className="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-105" /><span className="absolute inset-0 bg-ink/70" />
+            <span className="relative mb-4 grid size-16 place-items-center rounded-full bg-brick text-paper shadow-lg transition-transform group-hover:scale-110"><Play aria-hidden="true" className="size-7 fill-current" /></span>
             <h3 className="relative text-xl font-bold">Más de 60 años formando desde el SER</h3>
             <p className="relative mt-3 text-sm">Fundación Colegio Emilio Valenzuela · Bogotá</p>
-          </div>
-          <p className="mt-4 text-sm text-ink-soft">Video institucional pendiente de publicación.</p>
-          <Button asChild className={`${primaryButton} mt-4 text-sm`}><a href="https://www.youtube.com/c/EmilioValenzuelaOficial" target="_blank" rel="noopener noreferrer"><ExternalLink aria-hidden="true" />Canal oficial en YouTube</a></Button>
+          </a>
+          <p className="mt-4 text-sm text-ink-soft">Mira nuestro video institucional en el canal oficial de YouTube.</p>
+          <Button asChild className={`${primaryButton} mt-4 text-sm`}><a href={institutionalVideoUrl} target="_blank" rel="noopener noreferrer"><ExternalLink aria-hidden="true" />Ver video institucional</a></Button>
         </div>}
-        {modal === "cv" && <form onSubmit={submitCv} className="space-y-4">
-          <label className="block text-xs font-semibold text-ink">Nombre completo<input className={field} name="Nombre completo" autoComplete="name" required /></label>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <label className="block text-xs font-semibold text-ink">Correo electrónico<input className={field} name="Correo electrónico" type="email" autoComplete="email" required /></label>
-            <label className="block text-xs font-semibold text-ink">Cargo o área de interés<input className={field} name="Cargo o área de interés" required /></label>
-          </div>
-          <div className="rounded-lg border border-dashed border-line p-5 text-sm text-ink-soft"><FileText className="mb-2 size-7 text-brick" aria-hidden="true" />Al abrir tu correo, adjunta tu hoja de vida en formato PDF. La postulación se enviará desde tu aplicación de correo.</div>
-          <Button type="submit" className={`${primaryButton} w-full text-sm`}><Send aria-hidden="true" />Continuar por correo</Button>
-        </form>}
         <div className="flex justify-end border-t border-line pt-4"><DialogClose asChild><Button variant="outline">Cerrar</Button></DialogClose></div>
       </DialogContent>
     </Dialog>
+    <CvApplicationDialog open={cvOpen} onOpenChange={setCvOpen} />
   </SiteLayout>;
 }

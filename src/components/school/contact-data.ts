@@ -1,0 +1,157 @@
+export const INSTITUTIONAL_LANDLINE = "(601) 7042298";
+
+export type ContactDependency = {
+  id: string;
+  title: string;
+  subtitle: string;
+  person: string;
+  role: string;
+  extension: string;
+  email: string;
+  variant: "red" | "dark" | "outline";
+  whatsapp?: string;
+};
+
+export const dependencies: readonly ContactDependency[] = [
+  {
+    id: "admisiones",
+    title: "Admisiones",
+    subtitle: "Proceso de Inscripciones y Familias Nuevas",
+    person: "Yovana Olarte",
+    role: "Coordinadora de Admisiones",
+    extension: "129",
+    email: "admisiones@emiliovalenzuela.edu.co",
+    variant: "red",
+    whatsapp: "573124804441",
+  },
+  {
+    id: "recepcion",
+    title: "Recepción",
+    subtitle: "Atención Institucional y Portería Principal",
+    person: "Marisol Muñoz",
+    role: "Recepcionista",
+    extension: "131",
+    email: "recepcion@emiliovalenzuela.edu.co",
+    variant: "dark",
+  },
+  {
+    id: "cartera",
+    title: "Cartera",
+    subtitle: "Pensiones, Facturación y Paz y Salvos",
+    person: "Cindy Álvarez",
+    role: "Coordinadora de Cartera",
+    extension: "140",
+    email: "cartera@emiliovalenzuela.edu.co",
+    variant: "outline",
+  },
+  {
+    id: "enfermeria",
+    title: "Enfermería Escolar",
+    subtitle: "Atención en Salud y Primeros Auxilios",
+    person: "",
+    role: "Servicio de Salud Institucional",
+    extension: "120",
+    email: "enfermeria@emiliovalenzuela.edu.co",
+    variant: "outline",
+  },
+  {
+    id: "transporte",
+    title: "Transporte",
+    subtitle: "Coordinación de Rutas Escolares",
+    person: "Yenny Cañón",
+    role: "Coordinadora de Transporte",
+    extension: "101",
+    email: "transporte@emiliovalenzuela.edu.co",
+    variant: "outline",
+  },
+  {
+    id: "secretaria-primaria",
+    title: "Secretaría Primaria",
+    subtitle: "Certificados y Atención Sección Primaria",
+    person: "Andrea Guerra",
+    role: "Secretaria Primaria",
+    extension: "124",
+    email: "secretaria.primaria@emiliovalenzuela.edu.co",
+    variant: "outline",
+  },
+  {
+    id: "bachillerato-primera-seccion",
+    title: "Secretaría Bachillerato Primera Sección",
+    subtitle: "Atención Grados 6° a 8°",
+    person: "Tatiana Espinosa",
+    role: "Secretaria Bachillerato Primera Sección",
+    extension: "125",
+    email: "bachillerato1@emiliovalenzuela.edu.co",
+    variant: "outline",
+  },
+  {
+    id: "bachillerato-segunda-seccion",
+    title: "Secretaría Bachillerato Segunda Sección",
+    subtitle: "Atención Grados 9° a 11° y Diplomas",
+    person: "Patricia Niño",
+    role: "Secretaria Bachillerato Segunda Sección",
+    extension: "110",
+    email: "bachillerato2@emiliovalenzuela.edu.co",
+    variant: "outline",
+  },
+  {
+    id: "secretaria-academica",
+    title: "Secretaría Académica",
+    subtitle: "Registro Académico, Certificados y Actas",
+    person: "Xiomara Martínez",
+    role: "Secretaria Académica",
+    extension: "118",
+    email: "secretaria.academica@emiliovalenzuela.edu.co",
+    variant: "outline",
+  },
+  {
+    id: "comedor",
+    title: "Comedor",
+    subtitle: "Restaurante Escolar y Nutrición",
+    person: "Christian Beltrán",
+    role: "Coordinador de Comedor",
+    extension: "122",
+    email: "comedor@emiliovalenzuela.edu.co",
+    variant: "outline",
+  },
+  {
+    id: "compras",
+    title: "Compras",
+    subtitle: "Proveedores y Adquisiciones Institucionales",
+    person: "Doribel Figueroa",
+    role: "Coordinadora de Compras",
+    extension: "114",
+    email: "compras@emiliovalenzuela.edu.co",
+    variant: "outline",
+  },
+  {
+    id: "comunicaciones",
+    title: "Comunicaciones",
+    subtitle: "Prensa, Eventos y Medios Digitales",
+    person: "Diego López",
+    role: "Gestor de Comunicaciones",
+    extension: "183",
+    email: "comunicaciones@emiliovalenzuela.edu.co",
+    variant: "outline",
+  },
+  {
+    id: "extracurriculares",
+    title: "Extracurriculares",
+    subtitle: "Actividades Deportivas, Artísticas y Culturales",
+    person: "Eduardo Rodríguez",
+    role: "Coordinador de Extracurriculares",
+    extension: "147",
+    email: "extracurriculares@emiliovalenzuela.edu.co",
+    variant: "outline",
+  },
+  {
+    id: "pqrs",
+    title: "PQRS",
+    subtitle: "Peticiones, Quejas, Reclamos y Sugerencias",
+    person: "Carlos Sánchez",
+    role: "Gestor de Calidad",
+    extension: "136",
+    email: "pqrs@emiliovalenzuela.edu.co",
+    variant: "red",
+  },
+] as const;

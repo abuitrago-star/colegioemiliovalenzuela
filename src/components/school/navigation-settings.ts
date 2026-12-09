@@ -21,5 +21,5 @@ export const platformSubmenuItems = [
 export const formationSubmenuItems = [
   { label: "Preescolar", href: "/preescolar" },
   { label: "Primaria" },
-  { label: "Bachillerato" },
+  { label: "Bachillerato", href: "/bachillerato" },
 ] as const;
