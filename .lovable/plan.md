@@ -1,23 +1,19 @@
-# Actualización del encabezado y navegación
+# Nuevas páginas de Contacto y Bachillerato
 
 ## Cambios visibles
-- Cambiar el botón del banner de “Inicia tu admisión” a “Admisiones”.
-- Aumentar ligeramente el logo principal del encabezado.
-- Quitar el botón independiente “Admisiones” del encabezado.
-- Añadir a la derecha iconos rojos, proporcionados y alineados para Instagram, YouTube, Facebook, LinkedIn, TikTok y Phidias usando los archivos entregados.
-- Hacer que cada opción del menú cambie a fondo rojo, texto blanco y mayor grosor al pasar el cursor.
-- Aplicar Poppins a toda la página, conservando tamaños y pesos distintos para títulos, textos y etiquetas.
-- Añadir un botón flotante de WhatsApp en el lado derecho.
-- Incorporar en pantallas pequeñas un menú hamburguesa con las cinco opciones y todos los accesos sociales de escritorio.
+- Sustituir la página `/contacto` por el directorio del diseño entregado, con las dependencias, responsables, extensiones y correos incluidos en el archivo.
+- Mantener en ambas páginas el encabezado, el pie de página y los accesos flotantes actuales.
+- Crear `/bachillerato` con la presentación, las tarjetas de Primera y Segunda sección y los accesos a documentos del diseño entregado.
+- Enlazar Bachillerato desde Formación y conservar Preescolar y Primaria como están.
+- Hacer funcionales Políticas y Servicios en Conócenos: Políticas abrirá el repositorio SGC ya suministrado y Servicios llevará al directorio de dependencias.
 
-## Comportamiento
-- El logo seguirá llevando al inicio de la página.
-- El menú móvil podrá abrirse y cerrarse; se cerrará al elegir una opción.
-- Los iconos se mantendrán cuadrados, centrados y visualmente uniformes.
-- Se usarán enlaces de marcador temporal para redes y WhatsApp hasta recibir las direcciones oficiales.
+## Funcionamiento
+- Los correos de cada dependencia abrirán una ventana para escribir nombre y mensaje antes de continuar en la aplicación de correo.
+- No se usarán los números de WhatsApp de ejemplo incluidos en el ZIP; solo se conservará el número real de Admisiones ya presente en el sitio.
+- PQRS abrirá un correo completo a la dependencia indicada, sin mostrar radicados falsos.
+- La selección de hoja de vida validará PDF y un máximo de 10 MB; el sitio indicará que el archivo debe adjuntarse en la aplicación de correo.
+- Los botones de horarios, uniformes, manual, cronograma y PEI abrirán la información del diseño y permitirán solicitar el documento por correo, sin simular descargas de archivos no suministrados.
 
-## Detalles técnicos
-- Los iconos entregados se guardarán mediante el sistema de recursos del proyecto.
-- Se actualizarán los estilos tipográficos y la carga de fuente a Poppins.
-- Se conservarán la animación y estructura actual del banner.
-- Se comprobará el resultado en escritorio y móvil, junto con el estado de compilación.
+## Verificación
+- Comprobar navegación, ventanas, formularios y enlaces en escritorio y móvil.
+- Ejecutar las pruebas de navegación y revisar que no haya errores de compilación ni desbordamiento horizontal.
